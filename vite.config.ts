@@ -35,6 +35,39 @@ function serveTestDirs(): Plugin {
   }
 }
 
+// Ships the licence and attribution files with the build, and serves them in the dev
+// server and `vite preview`, so about.html can link to them: GPLv2 requires the licence
+// and notices to travel with copies of the program. The files stay at the repository
+// root; nothing is copied by hand. NOTICE is emitted as NOTICE.txt so that static hosts
+// serve it as text/plain and the browser renders it rather than downloading it.
+const LEGAL_FILES: [file: string, source: string][] = [
+  ['COPYING.txt', 'COPYING.txt'],
+  ['NOTICE.txt', 'NOTICE'],
+]
+
+function legalFiles(): Plugin {
+  const rootDir = path.dirname(fileURLToPath(import.meta.url))
+  const read = (source: string) => fs.readFileSync(path.join(rootDir, source))
+  const middleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    if (!req.url || req.method !== 'GET') return next()
+    const urlPath = decodeURIComponent(req.url.split('?')[0]!)
+    const found = LEGAL_FILES.find(([file, source]) => urlPath === '/' + file || urlPath === '/' + source)
+    if (!found) return next()
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+    res.setHeader('Cache-Control', 'no-store')
+    res.end(read(found[1]))
+  }
+  return {
+    name: 'legal-files',
+    generateBundle() {
+      for (const [file, source] of LEGAL_FILES)
+        this.emitFile({ type: 'asset', fileName: file, source: read(source) })
+    },
+    configureServer(server) { server.middlewares.use(middleware) },
+    configurePreviewServer(server) { server.middlewares.use(middleware) },
+  }
+}
+
 // Assets directory name, relative to build.outDir. The compiled JS/CSS bundle
 // lands here (mirroring GWT's per-module output directory, e.g. war/circuitjs1/).
 // ModuleBase.ts's runtime lookup of its own script URL finds them as siblings.
@@ -72,7 +105,7 @@ function startupChunk(): CodeSplittingNameFunction {
 
 export default defineConfig({
   base: './',
-  plugins: [serveTestDirs()],
+  plugins: [serveTestDirs(), legalFiles()],
   server: {
     port: 8206,
     host: true,

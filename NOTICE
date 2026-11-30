@@ -27,13 +27,24 @@ run in the browser using GWT.
 
 CircuitJS1: Copyright (C) Paul Falstad and Iain Sharp.
 
-The upstream copyright notices are retained verbatim in every source file
-that originally carried them. They have not been removed or altered.
+The upstream copyright notices are retained verbatim wherever the code they
+cover now lives, and none of them has been removed or altered. (Where several
+upstream classes were merged into one TypeScript file, that file carries the
+notices.)
 
-Every file modified for Circuit Simulator carries a "Modified by ... <date>"
-note appended to its existing header, stating what changed. This is a
-requirement of GPLv2 section 2(a) and of this repository's contribution
-rules; do not submit changes without it.
+No per-file change log is kept in the source headers: the changes made here
+are recorded in this repository's git history and summarised in section 5.
+This does not relax GPLv2 section 2(a) for anyone redistributing a modified
+version — if you change these files, mark them as changed and state the date.
+
+Copyright in the repository is layered:
+
+  upstream code (CircuitJS1)   Copyright (C) Paul Falstad and Iain Sharp
+  this project's changes       Copyright (C) 2026 章永峰 (artwc)
+  third-party components       as listed in section 7
+
+That copyright covers only the changes and additions made here; it does not
+extend to the upstream code, which stays under the notices above.
 
 Upstream acknowledgements, reproduced from the original project:
 
@@ -105,9 +116,11 @@ This is a modified version of the upstream program. It is not CircuitJS1, and
 the upstream authors are not responsible for any changes made here or for any
 problems they introduce.
 
-Summary of the direction of change: the TypeScript application under ts/ has
-been refactored and extended so that the simulator can be driven, observed and
-extended by an AI agent, and the user interface has been reworked accordingly.
+Summary of the direction of change: the TypeScript application (src/, with the
+static assets in public/ and the build configuration at the repository root)
+has been refactored and extended so that the simulator can be driven, observed
+and extended by an AI agent, and the user interface has been reworked
+accordingly.
 
 
 6. Names and marks
@@ -127,12 +140,30 @@ affiliated with, or maintained by the upstream authors.
 Bundled at runtime:
 
   lz-string        MIT, Copyright (c) 2013 pieroxy
-                   imported in ts/main.ts and exposed as window.LZString;
+                   imported in src/main.ts and exposed as window.LZString;
                    used to compress/decompress circuit data in the URL
   Font Awesome     SIL OFL, Copyright (C) 2016 Dave Gandy
   Entypo           SIL OFL, Copyright (C) 2012 Daniel Bruce
-                   both bundled as the Fontello icon font in
-                   ts/public/circuitjs/font/, which carries its own LICENSE.txt
+                   both bundled as the Fontello icon font in public/font/,
+                   which carries its own LICENSE.txt
+
+Compiled into the application (each file keeps its own header):
+
+  EJML             Apache License 2.0, Copyright (c) 2009-2020, Peter Abeles
+                   src/matrix/DGrowArray.ts, DMatrixSparseCSC.ts, IGrowArray.ts
+                   and SparseLU.ts: the sparse LU solver, adapted from EJML for
+                   CircuitJS1 by H-Dynamite (sharpie7/circuitjs1 PR #920)
+  OpenJDK          GPLv2 or later, Copyright 1995-2006 Sun Microsystems, Inc.
+                   src/util/Polygon.ts and src/util/Rectangle.ts, extracted
+                   from java.awt and carried over from the upstream project
+  GNU Classpath    GPLv2 or later, Copyright (C) 1998, 1999, 2001, 2002, 2005
+                   Free Software Foundation, Inc.
+                   src/util/StringTokenizer.ts
+
+Note on EJML: the Apache License 2.0 is compatible with GPLv3 but not with
+GPLv2. This repository as a whole is offered under GPL-2.0-or-later, so the
+combined work is distributed under GPLv3; it must not be taken under GPLv2
+alone.
 
 Full text of the MIT licence for lz-string:
 
@@ -179,5 +210,5 @@ anything in this repository is inaccurate, incomplete or inappropriate, please
 open an issue at https://github.com/artwc/circuitjs1-ts/issues or contact
 artwc@qq.com. We will correct it promptly.
 
-  Copyright (C) 2026 artwc
+  Copyright (C) 2026 章永峰 (artwc) <artwc@qq.com>
   for the Circuit Simulator modifications and additions.
