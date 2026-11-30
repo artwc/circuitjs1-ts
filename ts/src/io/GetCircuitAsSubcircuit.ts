@@ -27,6 +27,12 @@ import { HookRegistry } from "../core/HookRegistry";
 import { LabeledNodeElm } from "../elements/wiring/LabeledNodeElm";
 import { SimulationManager } from "../core/SimulationManager";
 import { SwitchElm } from "../elements/switch/SwitchElm";
+import { Locale } from "../util/Locale";
+
+// Translates a message template containing a "{0}" placeholder, then fills it in.
+function localizedMessage(template: string, value: string): string {
+    return Locale.LS(template).replace("{0}", () => value);
+}
 
 function getCircuitAsComposite(sim: SimulationManager): SubcircuitModel | null {
     const elmDoc = document.implementation.createDocument(null, "elms");
@@ -88,7 +94,7 @@ function getCircuitAsComposite(sim: SimulationManager): SubcircuitModel | null {
         for (let j = 0; j < lne.busWidth; j++) {
             extnodes[ce.getNode(j).index] = true;
             if (ce.getNode(j).index === 0) {
-                window.alert('Node "' + lne.text + '" can\'t be connected to ground');
+                window.alert(localizedMessage('Node {0} can\'t be connected to ground', '"' + lne.text + '"'));
                 return null;
             }
         }
@@ -151,8 +157,7 @@ function getCircuitAsComposite(sim: SimulationManager): SubcircuitModel | null {
         for (let j = 0; j !== ce.getRefNodeCount(); j++) {
             const n = ce.getNode(ce.getRefNodeBase() + j).index;
             if (n !== 0 && !inModel[n]) {
-                window.alert('Element "' + ce.getElmType() +
-                    '" refers to a node outside the selection');
+                window.alert(localizedMessage('Element {0} refers to a node outside the selection', '"' + ce.getElmType() + '"'));
                 for (const se of closedSwitches) se.position = 0;
                 return null;
             }
@@ -179,7 +184,7 @@ function getCircuitAsComposite(sim: SimulationManager): SubcircuitModel | null {
     for (let i = 0; i !== extList.length; i++) {
         const ent = extList[i];
         if (!used[ent.node]) {
-            window.alert('Node "' + ent.name + '" is not used!');
+            window.alert(localizedMessage('Node {0} is not used!', '"' + ent.name + '"'));
             return null;
         }
     }

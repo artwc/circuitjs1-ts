@@ -301,7 +301,7 @@ export class LoadFile {
         if (!input || !input.files || input.files.length < 1) return;
         const file = input.files[0];
         if (file.size >= 1280000) {
-            alert('File too large!');
+            alert(Locale.LS('File too large!'));
             return;
         }
         const reader = new FileReader();
@@ -799,7 +799,7 @@ export class UIManager {
         }
 
         /*
-        dumpMatrixButton = new Button("Dump Matrix");
+        dumpMatrixButton = new Button(Locale.LS("Dump Matrix"));
         dumpMatrixButton.addClickHandler(new ClickHandler() {
             public void onClick(ClickEvent event) { dumpMatrix = true; }});
         verticalPanel.add(dumpMatrixButton);// IES for debugging
@@ -858,7 +858,7 @@ export class UIManager {
         this.verticalPanel.appendChild(l);
 
         this.titleLabel = document.createElement('div');
-        this.titleLabel.textContent = "Label";
+        this.titleLabel.textContent = Locale.LS("Label");
         this.verticalPanel.appendChild(this.titleLabel);
 
         this.iFrame = document.createElement('iframe');

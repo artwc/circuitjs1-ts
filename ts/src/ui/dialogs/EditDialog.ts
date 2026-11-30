@@ -200,7 +200,7 @@ export class EditDialog extends Dialog {
                 const sel = document.createElement("select");
                 for (let j = 0; j < ei.choice.items.length; j++) {
                     const opt = document.createElement("option");
-                    opt.textContent = ei.choice.items[j];
+                    opt.textContent = Locale.LS(ei.choice.items[j]);
                     sel.appendChild(opt);
                 }
                 sel.selectedIndex = ei.choice.selectedIndex;
