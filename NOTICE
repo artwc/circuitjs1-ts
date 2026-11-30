@@ -1,4 +1,4 @@
-Circuit Trainer
+Circuit Simulator
 ===============
 
 NOTICE — origin, attribution and licensing
@@ -11,7 +11,7 @@ this notice supplements it and does not replace it.
 1. What this project is
 -----------------------
 
-Circuit Trainer is an AI plugin that runs inside an AI agent. It is a
+Circuit Simulator is an AI plugin that runs inside an AI agent. It is a
 derivative work of CircuitJS1, an electronic circuit simulator originally
 written by Paul Falstad as a Java Applet and later adapted by Iain Sharp to
 run in the browser using GWT.
@@ -30,7 +30,7 @@ CircuitJS1: Copyright (C) Paul Falstad and Iain Sharp.
 The upstream copyright notices are retained verbatim in every source file
 that originally carried them. They have not been removed or altered.
 
-Every file modified for Circuit Trainer carries a "Modified by ... <date>"
+Every file modified for Circuit Simulator carries a "Modified by ... <date>"
 note appended to its existing header, stating what changed. This is a
 requirement of GPLv2 section 2(a) and of this repository's contribution
 rules; do not submit changes without it.
@@ -52,7 +52,7 @@ Upstream acknowledgements, reproduced from the original project:
 3. Licence of this repository
 -----------------------------
 
-This repository, including the Circuit Trainer plugin, is distributed under
+This repository, including the Circuit Simulator plugin, is distributed under
 the GNU General Public License, version 2, or (at your option) any later
 version — the same terms as the upstream project.
 
@@ -75,7 +75,7 @@ must stay consistent with this section.
 
 English:
 
-  Circuit Trainer is an AI plugin that runs inside an AI agent. It is derived
+  Circuit Simulator is an AI plugin that runs inside an AI agent. It is derived
   from the project by Paul Falstad (https://github.com/pfalstad/circuitjs1).
   The original project set out to build a polished circuit simulation tool;
   but the tide of the times rolls on, and today it is better suited to
@@ -88,7 +88,7 @@ English:
 
 中文：
 
-  Circuit Trainer 是一款运行在 AI Agent 中的 AI 插件，由 Paul Falstad 的
+  Circuit Simulator 是一款运行在 AI Agent 中的 AI 插件，由 Paul Falstad 的
   项目（https://github.com/pfalstad/circuitjs1）衍生而来。原项目致力于打造
   一款精益求精的电路仿真工具；而时代浪潮滚滚向前，如今它更适合嵌入
   AI Agent 中工作。
@@ -117,7 +117,7 @@ extended by an AI agent, and the user interface has been reworked accordingly.
 authors identify the original project and its authors. The GPL grants no right
 to use them to endorse or promote this project.
 
-Circuit Trainer is an independent derivative work. It is not endorsed by,
+Circuit Simulator is an independent derivative work. It is not endorsed by,
 affiliated with, or maintained by the upstream authors.
 
 
@@ -163,7 +163,7 @@ Full text of the MIT licence for lz-string:
 ---------------------------
 
 As required by GPLv2 section 3, the complete corresponding source code for
-every distributed build of Circuit Trainer is available at:
+every distributed build of Circuit Simulator is available at:
 
   https://github.com/artwc/circuitjs1-ts
 
@@ -180,4 +180,4 @@ open an issue at https://github.com/artwc/circuitjs1-ts/issues or contact
 artwc@qq.com. We will correct it promptly.
 
   Copyright (C) 2026 artwc
-  for the Circuit Trainer modifications and additions.
+  for the Circuit Simulator modifications and additions.

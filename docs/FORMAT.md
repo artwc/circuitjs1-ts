@@ -1,6 +1,6 @@
 # Circuit file format
 
-The plain-text circuit format, one record per line, that Circuit Trainer reads.
+The plain-text circuit format, one record per line, that Circuit Simulator reads.
 
 - Parser: [`ts/src/io/CircuitLoader.ts`](../ts/src/io/CircuitLoader.ts)
 - Base element: [`ts/src/core/CircuitElm.ts`](../ts/src/core/CircuitElm.ts)

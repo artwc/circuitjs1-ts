@@ -1,19 +1,19 @@
-# Circuit Trainer
+# Circuit Simulator
 
 <p align="center">
-  <img src="docs/brand/png/icon-128.png" alt="Circuit trainer logo" width="128" height="128">
+  <img src="docs/brand/png/icon-128.png" alt="Circuit Simulator logo" width="128" height="128">
   <br>
-  <a href="https://eda.artwc.com">Circuit Trainer for AI</a>
+  <a href="https://eda.artwc.com">Circuit Simulator for AI</a>
 </p>
 
-Circuit Trainer is an AI plugin that runs inside an AI agent. It builds on CircuitJS1, the
+Circuit Simulator is an AI plugin that runs inside an AI agent. It builds on CircuitJS1, the
 interactive electronic circuit simulator, and is a derivative work of it.
 
 ## Built on CircuitJS1
 
 CircuitJS1 was originally written by Paul Falstad as a Java Applet, and adapted by Iain
 Sharp to run in the browser using GWT. The upstream project set out to build a polished
-desktop-grade tool; Circuit Trainer keeps the simulator and re-hosts it inside an AI
+desktop-grade tool; Circuit Simulator keeps the simulator and re-hosts it inside an AI
 agent.
 
 * Upstream: [github.com/pfalstad/circuitjs1](https://github.com/pfalstad/circuitjs1)
