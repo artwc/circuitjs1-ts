@@ -1,17 +1,5 @@
 #GWT cache
-gwt-unitCache/
-war/circuitjs1/
-war/circuitjs1/circuits/
-war/e-*.html
-war/WEB-INF/
 
-# GWT command line tools
-codeserver.log
-webserver.log
-build.xml
-circuitjs1.tar.gz
-
-# Editor configurations
 .vscode
 
 # Windows image file caches
@@ -61,20 +49,8 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# Gradle build output
-/build
-/site
-
 # Other stuff
-/circuits
-/client
-/offline
-/spice
 /tmp
-/.gradle
-*.tgz
-
-/.apt_generated/
 
 # ts/ app
 /ts/todo

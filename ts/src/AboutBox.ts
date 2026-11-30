@@ -33,10 +33,8 @@ export class AboutBox extends Dialog {
         this.dialogEl.appendChild(vp);
 
         const iframe = document.createElement("iframe");
-        // The build copies about.html alongside the bundle, so find it relative
-        // to the script like circuits/ and locale/.  The dev server serves
-        // modules from the root, but about.html stays at circuitjs/about.html.
-        iframe.src = import.meta.env.DEV ? "circuitjs/about.html" : moduleBaseURL + "about.html";
+        // about.html stays under circuitjs/ because it links to font/ relatively.
+        iframe.src = moduleBaseURL + "circuitjs/about.html";
         iframe.width = "400";
         iframe.height = "430";
         iframe.scrolling = "auto";
