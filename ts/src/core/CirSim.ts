@@ -34,6 +34,7 @@ import { CircuitElm } from "./CircuitElm";
 import { ScopeManager } from "../scope/ScopeManager";
 import { ExportAsLocalFileDialog } from "../ui/dialogs/ExportAsLocalFileDialog";
 import { HookRegistry } from "./HookRegistry";
+import { version as packageVersion } from "../../package.json";
 import { UndoManager } from "./UndoManager";
 
 // GWT Timer equivalent — drives the simulation/render loop via setInterval
@@ -191,7 +192,7 @@ export class CirSim {
     static commandPalette: any = null; // non-null while the command palette popup is open
 
     static readonly baseTitle: string = "Circuit Simulator";
-    static readonly versionString: string = "5.0.6ts";
+    static readonly versionString: string = packageVersion;
 
     // maps integer dump type code → class name (built by register())
     static dumpTypeMap: Map<number, string> = new Map();

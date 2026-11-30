@@ -22,30 +22,7 @@ import { CirSim } from "../../core/CirSim";
 import { Locale } from "../../util/Locale";
 
 export class ExportAsUrlDialog extends Dialog {
-    // set to false at build/deploy time if the target server doesn't have shortrelay.php
-    static readonly shortRelaySupported = true;
-
     textArea: HTMLTextAreaElement;
-
-    shortIsSupported(): boolean {
-        if (CirSim.isElectron())
-            return false;
-        return ExportAsUrlDialog.shortRelaySupported;
-    }
-
-    static createShort(urlin: string, textArea: HTMLTextAreaElement): void {
-        const url = "shortrelay.php" + "?v=" + urlin;
-        textArea.value = "Waiting for short URL for web service...";
-        fetch(url)
-            .then(r => {
-                if (r.ok) return r.text();
-                const text = "Shortner error:" + r.statusText;
-                console.log(text);
-                return text;
-            })
-            .then(text => { textArea.value = text; })
-            .catch((exception) => { console.log("File Error Response", exception); });
-    }
 
     constructor(dump: string) {
         super();
@@ -57,7 +34,6 @@ export class ExportAsUrlDialog extends Dialog {
         const compressed = (window as any).LZString.compressToEncodedURIComponent(dump);
         const query = "?ctz=" + compressed;
         const url = start[0] + query;
-        const requrl = encodeURIComponent(query);
 
         this.dialogEl.innerHTML = "";
 
@@ -110,16 +86,6 @@ export class ExportAsUrlDialog extends Dialog {
             this.textArea.setSelectionRange(0, 0);
         };
         leftBtns.appendChild(copyButton);
-
-        if (this.shortIsSupported()) {
-            const shortButton = document.createElement("button");
-            shortButton.textContent = Locale.LS("Create short URL");
-            shortButton.onclick = () => {
-                shortButton.style.display = "none";
-                ExportAsUrlDialog.createShort(requrl, this.textArea);
-            };
-            hp.appendChild(shortButton);
-        }
     }
 }
 

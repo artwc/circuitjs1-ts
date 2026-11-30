@@ -390,7 +390,7 @@ export class SubcircuitElm extends CompositeElm {
         if (n === 0) {
             const label = (this.model == null) ?
                 Locale.LS("Model not found: ") + this.modelName :
-                EditInfo.makeLink("subcircuits.html", "Model Name");
+                EditInfo.makeLink("subcircuits.html", Locale.LS("Model Name"));
             const ei = new EditInfo(label, 0, -1, -1);
             this.models = SubcircuitModel.getModelList();
             ei.choice = new Choice();

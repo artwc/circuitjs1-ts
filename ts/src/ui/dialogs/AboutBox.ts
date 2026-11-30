@@ -29,14 +29,13 @@ export class AboutBox extends Dialog {
         sessionStorage.setItem("versionString", version);
 
         const vp = document.createElement("div");
-        vp.style.width = "400px";
+        vp.style.width = "560px";
         this.dialogEl.appendChild(vp);
 
         const iframe = document.createElement("iframe");
-        // about.html stays under circuitjs/ because it links to font/ relatively.
-        iframe.src = moduleBaseURL + "circuitjs/about.html";
-        iframe.width = "400";
-        iframe.height = "430";
+        iframe.src = moduleBaseURL + "about.html";
+        iframe.width = "560";
+        iframe.height = "600";
         iframe.scrolling = "auto";
         iframe.frameBorder = "0";
         vp.appendChild(iframe);

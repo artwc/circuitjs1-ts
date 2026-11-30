@@ -307,7 +307,7 @@ export class MosfetModel implements Editable, Comparable<MosfetModel> {
             return ei;
         }
         if (n === 1) return new EditInfo("Threshold Voltage (Vt)", this.threshold);
-        if (n === 2) return new EditInfo(EditInfo.makeLink("mosfet-beta.html", "Beta"), this.beta);
+        if (n === 2) return new EditInfo(EditInfo.makeLink("mosfet-beta.html", Locale.LS("Beta")), this.beta);
         let idx = 3;
         // JFETs never show the bulk/body, so these options don't apply to jfet models
         if (!this.isJfet()) {
