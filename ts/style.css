@@ -547,6 +547,31 @@ td.gwt-MenuItem.open > .menuDropdown {
     z-index: 10000;
 }
 
+.command-palette-header {
+    position: relative;
+}
+
+.command-palette-header .command-palette-input {
+    padding-right: 40px;
+}
+
+.scopeFilter.command-palette-filter {
+    right: 10px;
+    width: 26px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.scopeFilter.command-palette-filter svg {
+    width: 14px;
+    height: 14px;
+}
+
+.scopeFilterMenu.command-palette-filterMenu {
+    right: 6px;
+    font-size: 13px;
+}
+
 .command-palette-input {
     width: 100%;
     box-sizing: border-box;
@@ -663,7 +688,7 @@ td.gwt-MenuItem.open > .menuDropdown {
 }
 
 .componentSearchInput {
-    width: 220px;
+    width: 240px;
     height: 22px;
     box-sizing: border-box;
     padding: 0 9px;
@@ -673,6 +698,82 @@ td.gwt-MenuItem.open > .menuDropdown {
     color: #000;
     font-size: 12px;
     font-family: inherit;
+}
+
+.componentSearch .componentSearchInput {
+    /* room for the filter button inside the pill */
+    padding-right: 26px;
+}
+
+.scopeFilter {
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #8a93a5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scopeFilter:hover {
+    background: #e8edf6;
+    color: #333;
+}
+
+.scopeFilterActive {
+    color: #2f6fe0;
+}
+
+.scopeFilterMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 170px;
+    background: #fff;
+    border: 1px solid #b9c3d6;
+    border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    padding: 3px 0;
+    font-size: 12px;
+    z-index: 7;
+}
+
+.scopeFilterItem {
+    padding: 5px 10px 5px 24px;
+    cursor: pointer;
+    color: #000;
+    white-space: nowrap;
+    position: relative;
+}
+
+.scopeFilterItem:hover {
+    background: #007bff;
+    color: #fff;
+}
+
+.scopeFilterItemChecked::before {
+    content: "\2713";
+    position: absolute;
+    left: 8px;
+}
+
+.componentSearchSection {
+    padding: 4px 10px 2px;
+    color: #777;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: default;
 }
 
 .componentSearchInput::placeholder {
@@ -775,5 +876,22 @@ td.gwt-MenuItem.open > .menuDropdown {
 
     .componentSearchHint {
         font-size: 12px;
+    }
+
+    .componentSearch .scopeFilter {
+        width: 24px;
+        height: 22px;
+        border-radius: 11px;
+    }
+
+    .componentSearch .scopeFilterMenu {
+        position: fixed;
+        top: 30px;
+        right: 6px;
+        font-size: 14px;
+    }
+
+    .componentSearch .scopeFilterItem {
+        padding: 9px 12px 9px 28px;
     }
 }

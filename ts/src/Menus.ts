@@ -373,6 +373,7 @@ export class Menus {
     copyItem                 = new MenuItem();
     pasteItem                = new MenuItem();
     selectAllItem            = new MenuItem();
+    duplicateMultipleItem    = new MenuItem();
     optionsItem              = new MenuItem();
     rotateCCWItem             = new MenuItem();
     rotateCWItem              = new MenuItem();
@@ -598,7 +599,8 @@ export class Menus {
         // ---- Tools menu ----
         const toolsMenu = new Menu(this.app);
         toolsMenu.addCommand(Locale.LS("Convert Wires to Routed Wires"), "tools", "convertWires");
-        toolsMenu.addCommand(Locale.LS("Subcircuit/Model Manager"),      "tools", "modelmanager");
+        toolsMenu.addCommand(Locale.LS("Subcircuit/Model Manager..."),      "tools", "modelmanager");
+        toolsMenu.addMenuItem(this.duplicateMultipleItem, Locale.LS("Duplicate Multiple..."), "tools", "duplicateMultiple");
         // if (TestCreator.enabled) toolsMenu.addCommand(Locale.LS("Create Test"), "tools", "createTest");
 
         // ---- Assemble horizontal bar ----
@@ -694,6 +696,7 @@ export class Menus {
             "Add Text",                       "TextElm",
             "Add Box",                        "BoxElm",
             "Add Line",                       "LineElm",
+            "Add Link",                       "LinkElm",
             "Add Labeled Node",               "LabeledNodeElm",
             "Add Voltmeter/Scope Probe",      "ProbeElm",
             "Add Ohmmeter",                   "OhmMeterElm",
@@ -794,15 +797,18 @@ export class Menus {
             "Add Ganged Multiplexer (74157/74158)", "GangedMultiplexerElm",
             "Add SIPO shift register",  "SipoShiftElm",
             "Add PISO shift register",  "PisoShiftElm",
+            "Add Universal Shift Register (74194)", "UniversalShiftElm",
             "Add Counter",              "CounterElm",
             "Add Counter w/ Load (9316)", "Counter2Elm",
             "Add Counter w/ Load (74177)", "Counter74177Elm",
             "Add Up/Down Counter w/ Load (74193/74192)", "Counter193Elm",
             "Add Ring Counter",         "DecadeElm",
             "Add Latch/Register",       "LatchElm",
+            "Add Addressable Latch (74259)", "AddressableLatchElm",
             "Add Sequence generator",   "SeqGenElm",
             "Add Adder",                "FullAdderElm",
             "Add Half Adder",           "HalfAdderElm",
+            "Add Digital Comparator (7485)", "DigitalComparatorElm",
             "Add Custom Logic",         "UserDefinedLogicElm",  // don't change this, it will break people's saved shortcuts
             "Add Static RAM",           "SRAMElm",
             "Add ROM",                  "ROMElm",
