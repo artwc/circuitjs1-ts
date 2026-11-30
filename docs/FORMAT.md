@@ -2,9 +2,9 @@
 
 The plain-text circuit format, one record per line, that Circuit Trainer reads.
 
-- Parser: [`ts/src/CircuitLoader.ts`](../ts/src/CircuitLoader.ts)
-- Base element: [`ts/src/CircuitElm.ts`](../ts/src/CircuitElm.ts)
-- One parser per element: `ts/src/<Name>Elm.ts`, named in each section below
+- Parser: [`ts/src/io/CircuitLoader.ts`](../ts/src/io/CircuitLoader.ts)
+- Base element: [`ts/src/core/CircuitElm.ts`](../ts/src/core/CircuitElm.ts)
+- One parser per element: `ts/src/elements/<category>/<Name>Elm.ts`, named in each section below
 
 Everything here was checked against that code, so generating a file does not require
 reading the upstream Java. Where a field is optional, the constructor reads it inside a
@@ -13,7 +13,7 @@ reading the upstream Java. Where a field is optional, the constructor reads it i
 ## 0. Why text, when this project writes XML
 
 This project reads both this format and XML, but it only *writes* XML
-(`ts/src/CircuitXMLSerializer.ts`, through `CirSim.dumpCircuit()`). Older builds are the
+(`ts/src/io/CircuitXMLSerializer.ts`, through `CirSim.dumpCircuit()`). Older builds are the
 constraint:
 
 | Format | This project, and other current builds | Older builds |
@@ -96,13 +96,13 @@ than failing the load.
 A type below 128 is written as a single character; 128 and above as a decimal integer.
 The reader decides by looking at the first character of the token, not by its length, so
 the two encodings cannot collide. There are about 140 registered types; `getDumpType()` in
-each `ts/src/<Name>Elm.ts` is the authority for any given one.
+each `ts/src/elements/<category>/<Name>Elm.ts` is the authority for any given one.
 
 ### 1.7 Numbers
 
 Doubles are plain decimal or `E`-notation, parsed with `parseFloat()`. One caveat that
 matters when generating files: `parseIntStrict`/`parseFloatStrict`
-([`ts/src/NumberParse.ts`](../ts/src/NumberParse.ts)) only throw when the *whole* token is
+([`ts/src/util/NumberParse.ts`](../ts/src/util/NumberParse.ts)) only throw when the *whole* token is
 unparseable. JavaScript's `parseInt`/`parseFloat` stop at the first bad character, so
 `1000k` silently parses as `1000`, where Java would have thrown. Do not rely on
 truncation to produce an error.
@@ -119,7 +119,7 @@ truncation to produce an error.
 $ <flags> <maxTimeStep> <iterCount> <currentBar> <voltageRange> [<powerBar> <minTimeStep>]
 ```
 
-Reader: `readOptions()` in [`ts/src/CircuitLoader.ts`](../ts/src/CircuitLoader.ts).
+Reader: `readOptions()` in [`ts/src/io/CircuitLoader.ts`](../ts/src/io/CircuitLoader.ts).
 
 | # | Field | Type | Notes |
 | --- | --- | --- | --- |
@@ -158,7 +158,7 @@ $ 1 0.000005 10.20027730826997 53 5 50
 
 ## 3. String escaping
 
-[`ts/src/CustomLogicModel.ts`](../ts/src/CustomLogicModel.ts) holds the only escaping
+[`ts/src/models/CustomLogicModel.ts`](../ts/src/models/CustomLogicModel.ts) holds the only escaping
 mechanism in the format. Fields opt in individually — there is no file-wide escaping.
 
 `escape(s)`, applied in this order:
@@ -185,7 +185,7 @@ through literally with the backslash removed**, which is how `\\` decodes to `\`
 `<x> <y> <x2> <y2>` is in screen pixels; the loader does not snap to a grid. Flags listed
 for each element are the ones this format uses; runtime-only flags are omitted.
 
-### `w` Wire — [`ts/src/WireElm.ts`](../ts/src/WireElm.ts)
+### `w` Wire — [`ts/src/elements/wiring/WireElm.ts`](../ts/src/elements/wiring/WireElm.ts)
 
 ```
 w <x> <y> <x2> <y2> <f>
@@ -196,7 +196,7 @@ No extra fields. Flags: `SHOWCURRENT=1`, `SHOWVOLTAGE=2`, `SHOW_BUS_VALUE=4`,
 
 Example: `w 304 64 304 128 0`
 
-### `r` Resistor — [`ts/src/ResistorElm.ts`](../ts/src/ResistorElm.ts)
+### `r` Resistor — [`ts/src/elements/passive/ResistorElm.ts`](../ts/src/elements/passive/ResistorElm.ts)
 
 ```
 r <x> <y> <x2> <y2> <f> <resistance>
@@ -207,7 +207,7 @@ flags.
 
 Example: `r 96 112 192 112 0 1000`
 
-### `c` Capacitor — [`ts/src/CapacitorElm.ts`](../ts/src/CapacitorElm.ts)
+### `c` Capacitor — [`ts/src/elements/passive/CapacitorElm.ts`](../ts/src/elements/passive/CapacitorElm.ts)
 
 ```
 c <x> <y> <x2> <y2> <f> <capacitance> <voltdiff> [<initialVoltage> [<seriesResistance>]]
@@ -225,7 +225,7 @@ Flags: `FLAG_BACK_EULER=2` (clear = trapezoidal), `FLAG_RESISTANCE=4`. Set
 
 `PolarCapacitor` (type `209`) appends `maxNegativeVoltage` (V), required.
 
-### `l` Inductor — [`ts/src/InductorElm.ts`](../ts/src/InductorElm.ts)
+### `l` Inductor — [`ts/src/elements/passive/InductorElm.ts`](../ts/src/elements/passive/InductorElm.ts)
 
 ```
 l <x> <y> <x2> <y2> <f> <inductance> <current> [<initialCurrent> <saturationCurrent>]
@@ -234,7 +234,7 @@ l <x> <y> <x2> <y2> <f> <inductance> <current> [<initialCurrent> <saturationCurr
 Fields 3 and 4 share one guarded block — emit both or neither. `saturationCurrent` 0 means
 linear. Flag: `FLAG_BACK_EULER=2`.
 
-### `v` Voltage — [`ts/src/VoltageElm.ts`](../ts/src/VoltageElm.ts)
+### `v` Voltage — [`ts/src/elements/source/VoltageElm.ts`](../ts/src/elements/source/VoltageElm.ts)
 
 ```
 v <x> <y> <x2> <y2> <f> <waveform> <frequency> <maxVoltage> <bias> <phaseShift> <dutyCycle>
@@ -264,14 +264,14 @@ emit), `FLAG_PULSE_DUTY=4` (**must** be set for `PULSE`, otherwise the loader ov
 
 Example: `v 96 256 96 112 0 1 40 5 0 0 0.5` (AC, 40 Hz, 5 V)
 
-### `R` Rail — [`ts/src/RailElm.ts`](../ts/src/RailElm.ts)
+### `R` Rail — [`ts/src/elements/source/RailElm.ts`](../ts/src/elements/source/RailElm.ts)
 
 Same field list as `v`. One post only: `x2,y2` positions the label, it is not a terminal.
 Extra flag: `FLAG_CLOCK=1`. `ACRail` and `SquareRail` also dump as `R`.
 
 Example: `R 240 56 240 24 0 0 40 10 0 0 0.5` (+10 V DC rail)
 
-### `g` Ground — [`ts/src/GroundElm.ts`](../ts/src/GroundElm.ts)
+### `g` Ground — [`ts/src/elements/wiring/GroundElm.ts`](../ts/src/elements/wiring/GroundElm.ts)
 
 ```
 g <x> <y> <x2> <y2> <f> [<symbolType>]
@@ -280,7 +280,7 @@ g <x> <y> <x2> <y2> <f> [<symbolType>]
 `symbolType` optional, default 0: `0`=Earth, `1`=Chassis, `2`=Signal, `3`=Common. Flag
 `FLAG_OLD_STYLE=1` makes it an explicit 0 V source — legacy, do not emit. One post.
 
-### `s` Switch — [`ts/src/SwitchElm.ts`](../ts/src/SwitchElm.ts)
+### `s` Switch — [`ts/src/elements/switch/SwitchElm.ts`](../ts/src/elements/switch/SwitchElm.ts)
 
 ```
 s <x> <y> <x2> <y2> <f> <position> <momentary> [<label>]
@@ -297,12 +297,12 @@ prefer the numeric `0`/`1` form.)
 
 Example: `s 352 208 400 208 0 1 false`
 
-### `S` Switch2 — [`ts/src/Switch2Elm.ts`](../ts/src/Switch2Elm.ts)
+### `S` Switch2 — [`ts/src/elements/switch/Switch2Elm.ts`](../ts/src/elements/switch/Switch2Elm.ts)
 
 Parent fields of `s`, then `<link>` (int, required; 0 = unlinked) and `<throwCount>` (int,
 optional, default 2). Extra flag: `FLAG_CENTER_OFF=1`. Post count is `1 + throwCount`.
 
-### `d` Diode — [`ts/src/DiodeElm.ts`](../ts/src/DiodeElm.ts)
+### `d` Diode — [`ts/src/elements/semiconductor/DiodeElm.ts`](../ts/src/elements/semiconductor/DiodeElm.ts)
 
 Two variants, chosen by `FLAG_MODEL`:
 
@@ -315,7 +315,7 @@ Flags: `FLAG_FWDROP=1`, `FLAG_MODEL=2`. Built-in model names: `default`, `defaul
 
 Example: `d 304 128 368 192 2 default`
 
-### `162` LED — [`ts/src/LEDElm.ts`](../ts/src/LEDElm.ts)
+### `162` LED — [`ts/src/elements/semiconductor/LEDElm.ts`](../ts/src/elements/semiconductor/LEDElm.ts)
 
 ```
 162 <x> <y> <x2> <y2> <f> <diode fields...> <colorR> <colorG> <colorB> [<maxBrightnessCurrent>]
@@ -327,7 +327,7 @@ With neither flag set the loader synthesises `fwdrop = 2.1024259`.
 
 Example: `162 176 96 176 192 2 default-led 1 0 0 0.01`
 
-### `i` Current source — [`ts/src/CurrentElm.ts`](../ts/src/CurrentElm.ts)
+### `i` Current source — [`ts/src/elements/source/CurrentElm.ts`](../ts/src/elements/source/CurrentElm.ts)
 
 ```
 i <x> <y> <x2> <y2> <f> <currentValue> [<maxVoltage>]
@@ -336,7 +336,7 @@ i <x> <y> <x2> <y2> <f> <currentValue> [<maxVoltage>]
 `currentValue` (A) is forced to `.01` if zero or absent. `maxVoltage` is the compliance
 limit, 0 = ideal. No flags.
 
-### `207` Labeled node — [`ts/src/LabeledNodeElm.ts`](../ts/src/LabeledNodeElm.ts)
+### `207` Labeled node — [`ts/src/elements/wiring/LabeledNodeElm.ts`](../ts/src/elements/wiring/LabeledNodeElm.ts)
 
 ```
 207 <x> <y> <x2> <y2> <f> <text>
@@ -355,7 +355,7 @@ field.
 Nodes sharing a label are electrically connected — this is what makes label-based
 connection possible without routing wires.
 
-### `t` Transistor — [`ts/src/TransistorElm.ts`](../ts/src/TransistorElm.ts)
+### `t` Transistor — [`ts/src/elements/semiconductor/TransistorElm.ts`](../ts/src/elements/semiconductor/TransistorElm.ts)
 
 ```
 t <x> <y> <x2> <y2> <f> <pnp> <vbc> <vbe> <beta> [<modelName>]
@@ -373,7 +373,7 @@ Node order: 0 = base, 1 = collector, 2 = emitter. Flags: `FLAG_FLIP=1`, `FLAG_CI
 
 Example: `t 224 240 304 240 0 1 0 0 100`
 
-### `a` Op-amp — [`ts/src/OpAmpElm.ts`](../ts/src/OpAmpElm.ts)
+### `a` Op-amp — [`ts/src/elements/analog/OpAmpElm.ts`](../ts/src/elements/analog/OpAmpElm.ts)
 
 ```
 a <x> <y> <x2> <y2> <f> <maxOut> <minOut> <gbw> <volts0> <volts1> [<gain>]
@@ -389,7 +389,7 @@ Flags: `FLAG_SWAP=1`, `FLAG_SMALL=2`, `FLAG_LOWGAIN=4`, `FLAG_GAIN=8`.
 
 Node order: 0 = `-` in, 1 = `+` in, 2 = out.
 
-### `x` Text — [`ts/src/TextElm.ts`](../ts/src/TextElm.ts)
+### `x` Text — [`ts/src/elements/graphic/TextElm.ts`](../ts/src/elements/graphic/TextElm.ts)
 
 ```
 x <x> <y> <x2> <y2> <f> <size> <escapedText>
@@ -402,7 +402,7 @@ line break.
 Flags: `FLAG_CENTER=1` (declared, not implemented), `FLAG_BAR=2`, `FLAG_ESCAPE=4`. No
 posts — a text element connects to nothing. `color` has no text field.
 
-### `p` Probe — [`ts/src/ProbeElm.ts`](../ts/src/ProbeElm.ts)
+### `p` Probe — [`ts/src/elements/meter/ProbeElm.ts`](../ts/src/elements/meter/ProbeElm.ts)
 
 ```
 p <x> <y> <x2> <y2> <f> [<meter> <scale> <resistance>]
@@ -414,7 +414,7 @@ Meters: `VOL=0`, `RMS=1`, `MAX=2`, `MIN=3`, `P2P=4`, `BIN=5`, `FRQ=6`, `PER=7`, 
 `DUT=9`, `AVG=10`. Scales: `AUTO=0`, `1=1`, `MILLI=2`, `MICRO=3`. Flags:
 `FLAG_SHOWVOLTAGE=1`, `FLAG_CIRCLE=2` (new probes default to 3).
 
-### `O` Output — [`ts/src/OutputElm.ts`](../ts/src/OutputElm.ts)
+### `O` Output — [`ts/src/elements/meter/OutputElm.ts`](../ts/src/elements/meter/OutputElm.ts)
 
 ```
 O <x> <y> <x2> <y2> <f> [<scale>]
@@ -423,7 +423,7 @@ O <x> <y> <x2> <y2> <f> [<scale>]
 `scale` optional, default 0. Flags: `FLAG_VALUE=1` (show the number instead of the word
 "out"), `FLAG_FIXED=2`. One post.
 
-### `174` Potentiometer — [`ts/src/PotElm.ts`](../ts/src/PotElm.ts)
+### `174` Potentiometer — [`ts/src/elements/passive/PotElm.ts`](../ts/src/elements/passive/PotElm.ts)
 
 ```
 174 <x> <y> <x2> <y2> <f> <maxResistance> <position> <sliderText...>
@@ -435,7 +435,7 @@ O <x> <y> <x2> <y2> <f> [<scale>]
 > **Gotcha.** `sliderText` uses the legacy join-the-rest form, **not** `unescape`. Do not
 > escape it; it must be the last field on the line, and it cannot contain `+` or a tab.
 
-### `159` Analog switch — [`ts/src/AnalogSwitchElm.ts`](../ts/src/AnalogSwitchElm.ts)
+### `159` Analog switch — [`ts/src/elements/switch/AnalogSwitchElm.ts`](../ts/src/elements/switch/AnalogSwitchElm.ts)
 
 ```
 159 <x> <y> <x2> <y2> <f> [<r_on> <r_off> <threshold>]
@@ -480,7 +480,7 @@ transit times). Several fields are stored as **reciprocals** (`invRollOffF` = 1/
 38 <elmIndex> [F<flags>] <editItem...> <minValue> <maxValue> [<sharedIndex>] <sliderText> <sliderStep>
 ```
 
-[`ts/src/Adjustable.ts`](../ts/src/Adjustable.ts). `elmIndex` is a **0-based index into the
+[`ts/src/ui/controls/Adjustable.ts`](../ts/src/ui/controls/Adjustable.ts). `elmIndex` is a **0-based index into the
 element list, in file order**; `-1` ends the adjustable list. The `F`-prefixed flag token
 is absent in old files. `sharedIndex` is read only when `FLAG_SHARED=1`. `sliderText` is
 escaped and `sliderStep` is read unconditionally, so always emit both. `FLAG_LOG=2`.
@@ -496,7 +496,7 @@ o <elmIndex> <speed> <value> <flags> <scaleV> <scaleA> ...
 
 `elmIndex` -1 ends parsing. `flags` accepts a leading `x` for hexadecimal. The tail
 branches on `FLAG_PLOTS` (4096). Values are the `Scope.VAL_*` constants in
-[`ts/src/Scope.ts`](../ts/src/Scope.ts). Same ordering rule as `38`.
+[`ts/src/scope/Scope.ts`](../ts/src/scope/Scope.ts). Same ordering rule as `38`.
 
 ### `h` hint
 
@@ -527,7 +527,7 @@ a generator has to know exactly where each element's posts land, and must be abl
 
 ### 6.1 Grid
 
-`gridSize = 16`, and [`CirSim.snapGrid()`](../ts/src/CirSim.ts) is `(v + 7) & ~15` — round to the
+`gridSize = 16`, and [`CirSim.snapGrid()`](../ts/src/core/CirSim.ts) is `(v + 7) & ~15` — round to the
 nearest multiple of 16. Place everything on multiples of 16. Elements with a snapped body
 (pot, switch2) want multiples of 32 so their posts stay on the grid.
 
@@ -549,7 +549,7 @@ Both ends must be placed somewhere.
 
 ### 6.3 The perpendicular offset
 
-Every offset above uses one helper, from [`ts/src/CircuitElm.ts`](../ts/src/CircuitElm.ts):
+Every offset above uses one helper, from [`ts/src/core/CircuitElm.ts`](../ts/src/core/CircuitElm.ts):
 
 ```ts
 const gx = b.y - a.y, gy = a.x - b.x;
@@ -616,7 +616,7 @@ nothing is connected" bugs, because a label is either on the post or it is not.
 
 The solver has no datum without it. A circuit with no ground still loads and still runs, but
 `SimulationManager` sets `railsWithoutGround` and
-[`UIManager`](../ts/src/UIManager.ts) only warns; every absolute voltage is then meaningless.
+[`UIManager`](../ts/src/ui/UIManager.ts) only warns; every absolute voltage is then meaningless.
 Emit one `g` on the net that must be 0 V, and preferably put a `207` label named `gnd` on that same
 coordinate so the net is visible in the file.
 
@@ -624,7 +624,7 @@ coordinate so the net is visible in the file.
 
 Load the file and read voltages back — a text file that parses proves only that the grammar is
 right, not that anything is connected. `?ctz=<lz-string of the file>` loads without a server round
-trip, and [`ts/src/JSInterface.ts`](../ts/src/JSInterface.ts) exposes the running simulation for
+trip, and [`ts/src/io/JSInterface.ts`](../ts/src/io/JSInterface.ts) exposes the running simulation for
 reading node voltages back out.
 
 ## 7. Generator checklist
@@ -656,7 +656,7 @@ Topology — the steps that decide whether the circuit *works*:
 
 Recorded rather than guessed:
 
-- `VoltageElm.FLAG_TIME_SPEC` (32) is declared at [`ts/src/VoltageElm.ts`](../ts/src/VoltageElm.ts)
+- `VoltageElm.FLAG_TIME_SPEC` (32) is declared at [`ts/src/elements/source/VoltageElm.ts`](../ts/src/elements/source/VoltageElm.ts)
   but nothing reads it. Effect unknown.
 - `TransistorModel` flags have no named constants; the bit meanings are undocumented.
 - These exist only in XML, with no text field in this build: `WireElm.busWidth`,

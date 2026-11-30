@@ -44,9 +44,9 @@ function serveTestDirs(): Plugin {
 const assetsDir = 'circuitjs'
 
 // Puts everything the startup code imports statically (following imports
-// from main.ts) into one chunk. Otherwise rolldown gives each startup module
+// from src/main.ts) into one chunk. Otherwise rolldown gives each startup module
 // that a lazy chunk also imports its own chunk, so startup loads dozens of
-// files. main.ts itself stays in the entry chunk: it awaits CirSim.init() at
+// files. src/main.ts itself stays in the entry chunk: it awaits CirSim.init() at
 // top level, which loads element chunks that import from the startup chunk,
 // and they'd wait forever for a chunk still waiting on them.
 function startupChunk(): CodeSplittingNameFunction {
@@ -61,7 +61,7 @@ function startupChunk(): CodeSplittingNameFunction {
         found.add(m)
         ctx.getModuleInfo(m)?.importedIds.forEach(visit)
       }
-      const main = path.join(tsRoot, 'main.ts')
+      const main = path.join(tsRoot, 'src', 'main.ts')
       visit(main)
       found.delete(main)
       startup = found

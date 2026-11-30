@@ -20,7 +20,7 @@ Rules:
 - Only add a term that appears in no other indexed text. The search already
   matches the class name, the English label and the localized label, so
   `"search:CapacitorElm"="cap"` or `"search:CCCSElm"="cccs"` add nothing.
-  `ts/src/LocaleSearchTerms.test.ts` fails the build if an entry is redundant.
+  `ts/src/util/LocaleSearchTerms.test.ts` fails the build if an entry is redundant.
 - Entries are optional and additive: they only extend the keywords, they never
   replace the label. A locale without them still searches by label and class
   name.

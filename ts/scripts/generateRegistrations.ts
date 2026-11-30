@@ -2,7 +2,7 @@
 // Run with: npx tsx scripts/generateRegistrations.ts
 //
 // Element classes the startup code already imports statically (following imports from
-// main.ts), and the common ones listed in CORE, are core: they're in the main chunk, and
+// src/main.ts), and the common ones listed in CORE, are core: they're in the main chunk, and
 // registered up front as before.  The rest are lazy: each is loaded with import() the first time a circuit or the
 // user needs it.  For those, registerElements.ts records what CirSim.register() would learn
 // from an instance (dump types, shortcut), which this script finds by building one under
@@ -12,13 +12,13 @@
 // in SPECIAL_CTORS below.  Everything else gets `new FooElm(0, 0)`.
 
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "fs";
-import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { join, dirname, basename, relative, resolve, sep } from "path";
+import { fileURLToPath, pathToFileURL } from "url";
 import { makeHeadlessApp } from "./headlessApp";
-import { ElementFactory } from "../src/ElementFactory";
+import { ElementFactory } from "../src/core/ElementFactory";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "src");
-const out  = join(root, "registerElements.ts");
+const out  = join(root, "core", "registerElements.ts");
 
 const SKIP = new Set(["GateElm", "ChipElm", "CompositeElm", "SubcircuitChipElm", "JfetElm", "GraphicElm", "ControlledSourceElm", "ShapeElm"]);
 
@@ -52,36 +52,55 @@ const SPECIAL_CTORS: Record<string, string> = {
     VoltageElm: "VoltageElm.WF_DC",
 };
 
-const source = (file: string) => readFileSync(join(root, file + ".ts"), "utf8");
+// every module under src, as its absolute path without the .ts extension.  Modules are
+// identified by that path everywhere below.
+function walk(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+        const p = join(dir, e.name);
+        return e.isDirectory() ? walk(p) : e.name.endsWith(".ts") ? [p.slice(0, -3)] : [];
+    });
+}
+const modules = walk(root);
+const byBase = new Map(modules.map(m => [basename(m), m]));
+
+const source = (mod: string) => readFileSync(mod + ".ts", "utf8");
 
 // modules a file imports statically (not import(), not `import type`)
-function staticImports(file: string): string[] {
-    const re = /^\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\sfrom\s+)?["']\.\/([\w.]+?)(?:\.js|\.ts)?["']/gm;
-    return [...source(file).matchAll(re)].map(m => m[1]).filter(f => existsSync(join(root, f + ".ts")));
+function staticImports(mod: string): string[] {
+    const re = /^\s*(?:import|export)\s+(?!type\b)(?:[^'";]*?\sfrom\s+)?["'](\.\.?\/[^"']+?)(?:\.js|\.ts)?["']/gm;
+    return [...source(mod).matchAll(re)]
+        .map(m => resolve(dirname(mod), m[1]))
+        .filter(p => existsSync(p + ".ts"));
 }
 
 // every module the startup code imports statically.  registerElements.ts is left out,
 // since its static imports are the core classes this decides.
+const outMod = out.slice(0, -3);
 const startup = new Set<string>();
-const visit = (file: string) => {
-    if (startup.has(file) || file === "registerElements")
+const visit = (mod: string) => {
+    if (startup.has(mod) || mod === outMod)
         return;
-    startup.add(file);
-    staticImports(file).forEach(visit);
+    startup.add(mod);
+    staticImports(mod).forEach(visit);
 };
-visit("main");
+visit(join(root, "..", "main"));
 
 // a module that does something when it's loaded (fills in HookRegistry, say) has to be
 // loaded at startup
-const hasSideEffects = (file: string) => /^(?!export\b|import\b)[A-Za-z_][\w.]*\s*=[^=]/m.test(source(file));
+const hasSideEffects = (mod: string) => /^(?!export\b|import\b)[A-Za-z_][\w.]*\s*=[^=]/m.test(source(mod));
 
-const elmFiles = readdirSync(root)
-    .filter(f => f.endsWith("Elm.ts") && !f.startsWith("Circuit"))
-    .map(f => f.replace(/\.ts$/, ""))
+const elmFiles = modules
+    .map(m => basename(m))
+    .filter(name => name.endsWith("Elm") && !name.startsWith("Circuit"))
     .filter(name => !SKIP.has(name) && !(name in FACTORY_ONLY))
     .sort();
 
-const fileOf = (name: string) => FACTORY_ONLY[name] ?? name;
+// absolute module path (without .ts) of a class's source file
+const fileOf = (name: string) => {
+    const mod = byBase.get(FACTORY_ONLY[name] ?? name);
+    if (!mod) throw new Error(`no source file for ${name}`);
+    return mod;
+};
 const isCore = (name: string) => CORE.has(name) || startup.has(fileOf(name)) || hasSideEffects(fileOf(name));
 
 const allNames = [...Object.keys(FACTORY_ONLY), ...elmFiles].sort();
@@ -96,7 +115,7 @@ const app = makeHeadlessApp();
 // they're built again below.)
 const classes = new Map<string, any>();
 for (const name of allNames)
-    classes.set(name, (await import("../src/" + fileOf(name)))[name]);
+    classes.set(name, (await import(pathToFileURL(fileOf(name) + ".ts").href))[name]);
 for (const [name, cls] of classes)
     ElementFactory.registerClass(name, cls);
 for (const name of elmFiles)
@@ -128,8 +147,13 @@ const deps = (name: string) => {
     return lazyNames.filter(n => n !== name && (src.includes(n) || xmlTag(n)?.test(src)));
 };
 
-const importLine = (name: string) => `import { ${name} } from "./${fileOf(name)}";`;
-const loader = (name: string) => `async () => (await import("./${fileOf(name)}")).${name} as any`;
+// import specifier for a module, relative to the generated file
+const relImport = (mod: string) => {
+    const r = relative(dirname(out), mod).split(sep).join("/");
+    return r.startsWith(".") ? r : "./" + r;
+};
+const importLine = (name: string) => `import { ${name} } from "${relImport(fileOf(name))}";`;
+const loader = (name: string) => `async () => (await import("${relImport(fileOf(name))}")).${name} as any`;
 
 const factoryLines = coreNames
     .map(name => `    ElementFactory.registerClass("${name}", ${name} as any);`)
