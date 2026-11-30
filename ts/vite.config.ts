@@ -74,7 +74,7 @@ export default defineConfig({
   base: './',
   plugins: [serveTestDirs()],
   server: {
-    port: 5173,
+    port: 8206,
     host: true,
     open: true
   },
