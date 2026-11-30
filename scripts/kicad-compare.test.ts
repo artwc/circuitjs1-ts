@@ -4,7 +4,7 @@
 // project's SPICE netlist (as KiCad's simulator would run it) and runs that in ngspice, and
 // reports each net whose voltage differs between the two:
 //
-//   CIRCUIT=../tests/custom.txt npx vitest run kicad-compare
+//   CIRCUIT=tests/custom.txt npx vitest run kicad-compare
 //
 // CIRCUIT, STOP, RESET and OUT are as for spice-compare (OUT is a folder here, for the
 // project).  KICAD_CLI is kicad-cli, if it isn't where macOS puts it.  It needs kicad-cli and

@@ -1,4 +1,4 @@
-# The circuits ts/scripts/make-test-sources.ts adds scopes and switch clicks to, for tests
+# The circuits scripts/make-test-sources.ts adds scopes and switch clicks to, for tests
 # (see there for the format).  Element numbers are from
 #   npx tsx scripts/make-test-sources.ts --list <circuit file>
 # Clicks are mostly a Gray-code walk through every combination of up to 4 inputs, or each

@@ -1,13 +1,11 @@
-#GWT cache
-
+# IDE and editor settings
 .vscode
+.idea
+*.iml
 
 # Windows image file caches
 Thumbs.db
 ehthumbs.db
-.idea
-.setting
-.project
 
 # Folder config file
 Desktop.ini
@@ -49,12 +47,8 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# Other stuff
-/tmp
-
-# ts/ app
-/ts/todo
-/ts/node_modules
-/ts/dist
-/ts/ui-tests/results/
-/ts/ui-tests/report/
+# App: dependencies, build output and local test artifacts
+/node_modules
+/dist
+/ui-tests/results/
+/ui-tests/report/

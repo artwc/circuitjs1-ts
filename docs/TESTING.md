@@ -1,9 +1,8 @@
 # Testing
 
-There are three kinds of tests. All commands run from `ts/`:
+There are three kinds of tests. All commands run from the repository root:
 
 ```bash
-cd ts
 npm test              # unit tests (vitest)
 npm run test:app      # regression tests of the simulator, in headless Chrome
 npm run test:ui       # UI tests: drive the app with the mouse and keyboard (Playwright)
@@ -25,7 +24,7 @@ recorded) and passes if its scopes show the same thing again. The tests are in
 [`auto-tests/`](../auto-tests):
 
 - `auto-tests/gen/tests.txt` lists the generated ones (several hundred, made from the
-  example circuits in `ts/public/circuits/` and the test circuits in `tests/`); it's
+  example circuits in `public/circuits/` and the test circuits in `tests/`); it's
   rewritten whenever tests are made
 - `auto-tests/tests.txt` lists hand-made tests, and takes in all of `gen/tests.txt` with
   an `include gen/tests.txt` line, so it's every test
@@ -51,7 +50,7 @@ Tests are made by recording what a circuit does now, so check that it's right fi
 result in `auto-tests/gen/`, then runs the new test to make sure it passes:
 
 ```bash
-npx tsx scripts/create-tests.ts ../tests/mycircuit.txt
+npx tsx scripts/create-tests.ts tests/mycircuit.txt
 ```
 
 A circuit needs scopes to get a test. Rather than adding them to the circuit itself, you
@@ -61,9 +60,9 @@ comment at the top of `scripts/make-test-sources.ts` gives the format. Then make
 with the scopes added, and record its test:
 
 ```bash
-npx tsx scripts/make-test-sources.ts --list ../tests/mycircuit.txt   # element numbers
+npx tsx scripts/make-test-sources.ts --list tests/mycircuit.txt   # element numbers
 npx tsx scripts/make-test-sources.ts tests/mycircuit.txt             # writes auto-tests/src/tests/mycircuit.txt
-npx tsx scripts/create-tests.ts ../auto-tests/src/tests/mycircuit.txt
+npx tsx scripts/create-tests.ts auto-tests/src/tests/mycircuit.txt
 ```
 
 An existing test is never overwritten unless you pass `--force`, because it's what later
@@ -73,7 +72,7 @@ with the reason, and `auto-tests/gen/report.txt` says why any circuit got no tes
 
 ## UI tests
 
-The UI tests (`ts/ui-tests/`) use [Playwright](https://playwright.dev/) to click through
+The UI tests (`ui-tests/`) use [Playwright](https://playwright.dev/) to click through
 the real app: building circuits from the toolbar, editing, menus, and drawing (compared
 against screenshots).
 

@@ -7,7 +7,7 @@
 //
 //   npx tsx scripts/roundtrip.ts [options] [circuit files...]
 //
-// With no circuit files, it checks those marked good in ../test-interface/test_results.db.
+// With no circuit files, it checks those marked good in test-interface/test_results.db.
 // Options:
 //   --steps=N        time steps to run each for (5000)
 //   --max-seconds=N  time to spend running each at most (20)

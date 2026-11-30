@@ -6,14 +6,14 @@
 //
 //   npx tsx scripts/create-tests.ts [options] [circuit files...]
 //
-// With no circuit files, it uses those marked good in ../test-interface/test_results.db
-// (the side-by-side comparator).  The tests go in ../auto-tests/gen/: circuits/ for the
-// example circuits, tests/ for ../tests, and gen/tests.txt lists them all, for
+// With no circuit files, it uses those marked good in test-interface/test_results.db
+// (the side-by-side comparator).  The tests go in auto-tests/gen/: circuits/ for the
+// example circuits, tests/ for tests, and gen/tests.txt lists them all, for
 //
 //   npx tsx scripts/run-tests.ts --list=gen/tests.txt
 //
 // A circuit with no scopes gets no test, nor does one that does nothing without switches
-// being clicked.  For those, put a copy in ../auto-tests/src/circuits/ or src/tests/ (by the
+// being clicked.  For those, put a copy in auto-tests/src/circuits/ or src/tests/ (by the
 // test's name) with scopes added, and any switch clicks to make as <switchevent t="..."
 // en="..."/> tags (XML format only; en is the element's number); that copy is used instead.
 // The clicks are recorded into the test as if made by hand.
@@ -49,7 +49,7 @@ function testName(file: string): string {
         return relative(srcDir, abs);
     if (abs.startsWith(join(tsRoot, "public/circuits") + "/"))
         return "circuits/" + basename(abs);
-    if (abs.startsWith(resolve(tsRoot, "../tests") + "/"))
+    if (abs.startsWith(resolve(tsRoot, "tests") + "/"))
         return "tests/" + basename(abs);
     return basename(abs);
 }

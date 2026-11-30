@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// What run-tests.ts and create-tests.ts share: serving the app and ../auto-tests, and
+// What run-tests.ts and create-tests.ts share: serving the app and auto-tests, and
 // running a list of tests in it in Chrome
 
 import { execFileSync } from "child_process";
@@ -9,13 +9,13 @@ import { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
 
 export const tsRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const autoTestsDir = resolve(tsRoot, "../auto-tests");
+export const autoTestsDir = resolve(tsRoot, "auto-tests");
 
 export interface TestResult { name: string; pass: boolean; failures: string[]; errors: string[]; }
 
 export interface Server { base: string; close(): Promise<void>; }
 
-// the dev server, or with dist, `vite preview` of the built app.  Both serve ../auto-tests
+// the dev server, or with dist, `vite preview` of the built app.  Both serve auto-tests
 // at auto-tests/ (vite.config.ts)
 export async function startServer(dist: boolean): Promise<Server> {
     if (dist) {
@@ -55,7 +55,7 @@ export function appUrl(base: string, params: Record<string, string>): string {
     return url.href;
 }
 
-// runs the tests in a list (a file in ../auto-tests), calling onResult after each, while
+// runs the tests in a list (a file in auto-tests), calling onResult after each, while
 // the app waits
 export async function runTestList(page: Page, base: string, list: string, steps: string,
                                   onResult: (r: TestResult) => Promise<void>): Promise<void> {
@@ -67,13 +67,13 @@ export async function runTestList(page: Page, base: string, list: string, steps:
 // the circuits marked good in the comparator, whose links look like
 // http://host:5001/circuits/x.txt or http://host:5001/tests/x.txt
 export function goodCircuits(): string[] {
-    const db = resolve(tsRoot, "../test-interface/test_results.db");
+    const db = resolve(tsRoot, "test-interface/test_results.db");
     const out = execFileSync("sqlite3", ["-list", "-noheader", db, "select link from results where verdict = 'good' order by link"],
                              { encoding: "utf8" });
     return out.split("\n").filter(l => l).map(link => {
         const m = link.match(/\/(circuits|tests)\/([^/]+)$/);
         if (!m)
             throw new Error("unexpected link " + link);
-        return m[1] === "circuits" ? join(tsRoot, "public/circuits", m[2]) : resolve(tsRoot, "../tests", m[2]);
+        return m[1] === "circuits" ? join(tsRoot, "public/circuits", m[2]) : resolve(tsRoot, "tests", m[2]);
     });
 }

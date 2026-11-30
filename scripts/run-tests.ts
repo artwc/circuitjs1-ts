@@ -1,12 +1,12 @@
 /// <reference types="node" />
-// Runs the regression tests (../auto-tests, see TestManager.ts) in the real app, drawing
+// Runs the regression tests (auto-tests, see TestManager.ts) in the real app, drawing
 // included, in headless Chrome:
 //
 //   npx tsx scripts/run-tests.ts [options] [test files...]
 //
-// Test files are relative to ../auto-tests.  With none, it runs those listed in
-// ../auto-tests/tests.txt.  Options:
-//   --list=FILE    run the tests in this list instead (relative to ../auto-tests, like
+// Test files are relative to auto-tests.  With none, it runs those listed in
+// auto-tests/tests.txt.  Options:
+//   --list=FILE    run the tests in this list instead (relative to auto-tests, like
 //                  gen/tests.txt, which create-tests.ts makes)
 //   --dist         test the built app (dist/, via `vite preview`) instead of the dev server
 //   --headed       show the browser window
@@ -28,7 +28,7 @@ const flag = (name: string) => args.includes(`--${name}`);
 const tests = args.filter(a => !a.startsWith("--"));
 const outDir = opt("out") ?? join(tmpdir(), "circuitjs-tests");
 
-// a test file named on the command line, relative to ../auto-tests
+// a test file named on the command line, relative to auto-tests
 function testPath(t: string): string {
     const rel = relative(autoTestsDir, resolve(t));
     return rel.startsWith("..") ? t.replace(/^(\.\.\/)?auto-tests\//, "") : rel;

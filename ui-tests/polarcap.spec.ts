@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 // source (a "Voltage" slider from -5V to 5V, starting at -3.4V).  Flipping the switch puts the
 // source's voltage across the capacitor backwards, and if that's more than 1V, the simulation
 // stops with an error pointing at the capacitor.
-const circuit = readFileSync(fileURLToPath(new URL("../../tests/polarcap.txt", import.meta.url)), "utf8");
+const circuit = readFileSync(fileURLToPath(new URL("../tests/polarcap.txt", import.meta.url)), "utf8");
 
 test.use({ circuit });
 

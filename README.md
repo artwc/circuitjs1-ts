@@ -31,7 +31,6 @@ The web application is written in TypeScript and built with [Vite](https://vitej
 ## Quick start
 
 ```bash
-cd ts
 npm install
 npm run dev
 ```
@@ -42,11 +41,10 @@ This starts a local dev server with live reload at <http://localhost:8206/> — 
 ## Building for production
 
 ```bash
-cd ts
 npm run build
 ```
 
-This type-checks the project and produces a production build in `ts/dist/`. To preview the
+This type-checks the project and produces a production build in `dist/`. To preview the
 built output locally:
 
 ```bash
@@ -56,7 +54,7 @@ npm run preview
 ## Embedding
 
 Link to the full page directly, or embed it in another page with an iframe whose `src` is
-the full-page URL. [`ts/public/iframe.html`](ts/public/iframe.html) is the iframe example.
+the full-page URL. [`public/iframe.html`](public/iframe.html) is the iframe example.
 
 Query parameters change the startup behaviour. Append them to the page URL:
 
@@ -85,14 +83,14 @@ Query parameters change the startup behaviour. Append them to the page URL:
 ```
 
 The simulator can also interface with your own JavaScript — see
-[`ts/public/jsinterface.html`](ts/public/jsinterface.html) (served at `/jsinterface.html`).
+[`public/jsinterface.html`](public/jsinterface.html) (served at `/jsinterface.html`).
 
 See [docs/INTERNALS.md](docs/INTERNALS.md) for how the simulator works internally, and
 [docs/FORMAT.md](docs/FORMAT.md) for the circuit-file format it reads.
 
 ## Testing
 
-Three suites, all run from `ts/`:
+Three suites, all run from the repository root:
 
 | Command | What it runs |
 | --- | --- |
@@ -105,13 +103,20 @@ regression test.
 
 ## Project layout
 
+The web application lives at the repository root:
+
 | Path | What |
 | --- | --- |
-| `ts/` | the application: TypeScript sources, Vite config, build |
-| `ts/public/` | static assets served as-is: circuits, locale, icon font, standalone pages |
+| `index.html` | the page Vite builds; loads `src/main.ts` |
+| `src/` | the TypeScript sources: `core/` (simulator, circuit, undo), `elements/`, `io/` (circuit loaders and exporters), `models/`, `scope/`, `matrix/`, `ui/`, `util/` |
+| `public/` | static assets served as-is: circuits, locale, icon font, standalone pages |
+| `scripts/` | headless runners and generators for the regression tests (`run-tests.ts`, `create-tests.ts`, `make-test-sources.ts`, `roundtrip.ts`), plus the KiCad/SPICE comparison tests |
+| `ui-tests/` | Playwright UI tests that drive the real app |
 | `auto-tests/` | regression tests — circuits plus the scope data they must reproduce |
 | `tests/` | source circuits the regression tests are generated from |
-| `docs/` | brand assets and design notes |
+| `docs/` | internals ([INTERNALS.md](docs/INTERNALS.md)), circuit format ([FORMAT.md](docs/FORMAT.md)) and [testing](docs/TESTING.md) notes, plus brand assets |
+| `vite.config.ts`, `tsconfig.json`, `tsconfig.node.json`, `playwright.config.ts`, `package.json` | build, type-check and test configuration |
+| `dist/` | build output of `npm run build` (generated, not in git) |
 
 ## License
 

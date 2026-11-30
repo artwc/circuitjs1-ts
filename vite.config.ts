@@ -5,13 +5,13 @@ import { fileURLToPath } from 'node:url'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { CodeSplittingNameFunction } from 'rolldown'
 
-// Serves the regression test circuits (../auto-tests, and ../tests that they're made
+// Serves the regression test circuits (auto-tests, and tests that they're made
 // from) at /auto-tests/ and /tests/, in the dev server and `vite preview`, for TestManager
 function serveTestDirs(): Plugin {
   const tsRoot = path.dirname(fileURLToPath(import.meta.url))
   const dirs: Record<string, string> = {
-    '/auto-tests/': path.resolve(tsRoot, '../auto-tests'),
-    '/tests/': path.resolve(tsRoot, '../tests'),
+    '/auto-tests/': path.resolve(tsRoot, 'auto-tests'),
+    '/tests/': path.resolve(tsRoot, 'tests'),
   }
   const middleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     if (!req.url || req.method !== 'GET') return next()

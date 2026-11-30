@@ -3,7 +3,7 @@
 // the simulator on it headlessly, exports it and runs the netlist in ngspice, and reports
 // each net whose voltage differs between the two:
 //
-//   CIRCUIT=../tests/custom.txt npx vitest run spice-compare
+//   CIRCUIT=tests/custom.txt npx vitest run spice-compare
 //
 // CIRCUIT is the circuit file, text or XML.  STOP is how long to simulate (4000 time steps by default), RESET=0
 // starts from the state the file was saved in instead of from reset, and OUT is where to

@@ -1,8 +1,8 @@
 {
   "name": "@artwc/circuit-simulator",
   "version": "2.0.0",
+  "private": true,
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -11,12 +11,19 @@
     "test:app": "tsx scripts/run-tests.ts",
     "test:ui": "playwright test"
   },
-  "keywords": [],
+  "keywords": [
+    "circuit",
+    "simulator",
+    "electronics",
+    "circuitjs1",
+    "spice",
+    "kicad"
+  ],
   "author": "artwc@qq.com",
   "license": "GPL-2.0-or-later",
-  "description": "",
+  "description": "Circuit Simulator: an interactive electronic circuit simulator for the browser, built on CircuitJS1 and re-hosted as an AI plugin.",
   "devDependencies": {
-    "@playwright/test": "1.65",
+    "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.2",
     "playwright": "^1.65.0",
     "ts-morph": "^28.0.0",
