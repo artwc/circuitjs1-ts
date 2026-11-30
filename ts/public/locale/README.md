@@ -1,6 +1,6 @@
-[The locale files for translation are here](../ts/public/locale).
+The locale files for translation are the `locale_xx.txt` files in this directory.
 
-To make a new one, create a text file with lines of the form "string"="translation".  See one of the existing locale files for an example.  Use [locale_template.txt](locale_template.txt) as a template, or see [all_strings.txt](all_strings.txt) for the current list of all strings.
+To make a new one, create a text file with lines of the form "string"="translation".  See one of the existing locale files for an example, such as [locale_fr.txt](locale_fr.txt), and use [locale_en.txt](locale_en.txt) as the base layer.
 
 ## Search abbreviations
 
@@ -20,12 +20,10 @@ Rules:
 - Only add a term that appears in no other indexed text. The search already
   matches the class name, the English label and the localized label, so
   `"search:CapacitorElm"="cap"` or `"search:CCCSElm"="cccs"` add nothing.
-  `ts/LocaleSearchTerms.test.ts` fails the build if an entry is redundant.
+  `ts/src/LocaleSearchTerms.test.ts` fails the build if an entry is redundant.
 - Entries are optional and additive: they only extend the keywords, they never
   replace the label. A locale without them still searches by label and class
   name.
-- `findmissing.py` ignores keys it does not know, so these entries are not
-  reported as missing translations.
 - `locale_en.txt` is the base layer. English needs no UI catalog, but it
   carries the language-neutral abbreviations ("gnd", "vcc", "dff"), and
   `Locale.load()` loads it first for every locale, then overlays the selected
