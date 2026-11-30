@@ -286,7 +286,7 @@ export class DiodeModel implements Editable, Comparable<DiodeModel> {
             if (n === 2)
                 return new EditInfo("Series Resistance", this.seriesResistance, -1, -1);
             if (n === 3)
-                return new EditInfo(EditInfo.makeLink("diodecalc.html", "Emission Coefficient"), this.emissionCoefficient, -1, -1);
+                return new EditInfo(EditInfo.makeLink("diodecalc.html", Locale.LS("Emission Coefficient")), this.emissionCoefficient, -1, -1);
         }
         if (n === 4)
             return new EditInfo("Breakdown Voltage", this.breakdownVoltage, -1, -1);
