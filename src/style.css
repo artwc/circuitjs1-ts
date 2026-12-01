@@ -630,7 +630,7 @@ td.gwt-MenuItem.open > .menuDropdown {
         transition: right 1s;
     }
     .triggerLabel::before {
-        content: "‖";
+        content: "«";
         font-size: 32px;
         padding-left: 3px;
         position: absolute;
@@ -815,7 +815,7 @@ html.sidebarCollapsed .triggerLabel {
     cursor: pointer;
 }
 html.sidebarCollapsed .triggerLabel::before {
-    content: "‖";
+    content: "«";
     font-size: 32px;
     padding-left: 3px;
     position: absolute;
@@ -1243,12 +1243,13 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     box-sizing: border-box;
 }
 
 .toolbarButton {
-    font-size: 16px;
+    font-size: 14px;
     color: var(--text);
     padding: 1px;
     margin-right: 3px;
@@ -1258,6 +1259,7 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
 }
 
 .toolbarButton.svgIcon {
+    font-size: 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;

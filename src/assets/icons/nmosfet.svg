@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg  xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 24 24">
+  <defs>
+    <style>
+      .st0 {
+        stroke-width: .32px;
+      }
+
+      .st0, .st1 {
+        stroke: currentColor;
+        stroke-miterlimit: 1.3;
+      }
+
+      .st1 {
+        fill: none;
+        stroke-linecap: round;
+        stroke-width: 1.5px;
+      }
+    </style>
+  </defs>
+  <path class="st1" d="M21.3,17.19h-9.14"/>
+  <path class="st1" d="M21.3,6.81h-9.14"/>
+  <path class="st1" d="M12.16,17.19v-1.62"/>
+  <path class="st1" d="M12.16,13.62v-1.62"/>
+  <path class="st1" d="M12.16,12v-1.62"/>
+  <path class="st1" d="M12.16,8.43v-1.62"/>
+  <path class="st1" d="M12.16,17.19v1.62"/>
+  <path class="st1" d="M12.16,6.81v-1.62"/>
+  <path class="st1" d="M21.3,17.19v-5.19"/>
+  <path class="st1" d="M21.3,12h-9.14"/>
+  <path class="st0" d="M12.16,12l3.89,1.62v-3.24l-3.89,1.62Z"/>
+  <path class="st1" d="M1.73,12h6.49"/>
+  <path class="st1" d="M8.22,5.32v13.36"/>
+  <path class="st1" d="M21.3,6.81V1.62"/>
+  <path class="st1" d="M21.3,17.19v5.19"/>
+  <path class="st0" d="M2.7,12c0,.54-.44.97-.97.97-.54,0-.97-.44-.97-.97,0-.54.44-.97.97-.97.53,0,.97.43.97.96h0Z"/>
+  <path class="st0" d="M22.27,1.62c0,.54-.44.97-.97.97-.54,0-.97-.44-.97-.97,0-.54.44-.97.97-.97.53,0,.97.43.97.96h0Z"/>
+  <path class="st0" d="M22.27,22.38c0,.54-.44.97-.97.97-.54,0-.97-.44-.97-.97,0-.54.44-.97.97-.97.53,0,.97.43.97.96h0Z"/>
+</svg>
