@@ -1653,6 +1653,7 @@
 "Split Wire Manually"="Séparer le Fil Manuellement"
 "Start Test"="Démarrer le Test"
 "Start/Stop Simulation"="Démarrer/Arrêter la Simulation"
+"Command Palette"="Palette de commandes"
 "Stop Test"="Arrêter le Test"
 "Swap NO/NC"="Échanger NO/NF"
 "TD4 Add 2"="TD4 Ajouter 2"

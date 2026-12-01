@@ -1713,6 +1713,7 @@
 "Split Wire Manually"="Dividir Conexão Manualmente"
 "Start Test"="Iniciar Teste"
 "Start/Stop Simulation"="Iniciar/Parar Simulação"
+"Command Palette"="Paleta de comandos"
 "Stop Test"="Parar Teste"
 "Swap NO/NC"="Trocar NA/NF"
 "TD4 Add 2"="TD4 Somar 2"

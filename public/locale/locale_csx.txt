@@ -1660,6 +1660,7 @@
 "Split Wire Manually"="Rozdělit vodič ručně"
 "Start Test"="Spustit test"
 "Start/Stop Simulation"="Spustit/zastavit simulaci"
+"Command Palette"="Paleta příkazů"
 "Stop Test"="Zastavit test"
 "Swap NO/NC"="Prohodit NO/NC"
 "TD4 Add 2"="TD4 přičíst 2"

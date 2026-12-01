@@ -1702,6 +1702,7 @@
 "Split Wire Manually"="手动断开导线"
 "Start Test"="开始测试"
 "Start/Stop Simulation"="开始/停止仿真"
+"Command Palette"="命令面板"
 "Stop Test"="停止测试"
 "Swap NO/NC"="交换常开/常闭"
 "TD4 Add 2"="TD4 加2器"

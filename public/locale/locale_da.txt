@@ -1516,6 +1516,7 @@
 "Split Wire Manually"="Del wire manuelt"
 "Start Test"="Start test"
 "Start/Stop Simulation"="Start/stop simulering"
+"Command Palette"="Kommandopalette"
 "Stop Test"="Stop test"
 "Swap NO/NC"="Byt NO/NC"
 "TD4 Add 2"="TD4 Læg 2 til"

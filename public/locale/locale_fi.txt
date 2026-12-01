@@ -1460,6 +1460,7 @@
 "Stable Voltage"="Vakaa jännite"
 "Start Test"="Aloita testi"
 "Start/Stop Simulation"="Käynnistä/Pysäytä simulointi"
+"Command Palette"="Komentopaletti"
 "Step (0=continuous)"="Askel (0=jatkuva)"
 "Stop Test"="Lopeta testi"
 "Swap Inputs"="Vaihda tulot"

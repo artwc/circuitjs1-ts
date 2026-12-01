@@ -1538,6 +1538,7 @@
 "Split Wire Manually"="와이어 수동 분할"
 "Start Test"="테스트 시작"
 "Start/Stop Simulation"="시뮬레이션 시작/정지"
+"Command Palette"="명령 팔레트"
 "Stop Test"="테스트 중지"
 "Swap NO/NC"="NO/NC 교체"
 "TD4 Add 2"="TD4 2 더하기"

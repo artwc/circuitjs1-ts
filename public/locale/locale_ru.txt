@@ -1678,6 +1678,7 @@
 "Split Wire Manually"="Разделить провод вручную"
 "Start Test"="Начать тест"
 "Start/Stop Simulation"="Старт/стоп симуляции"
+"Command Palette"="Палитра команд"
 "Stop Test"="Остановить тест"
 "Swap NO/NC"="Поменять местами NO/NC"
 "TD4 Add 2"="TD4, сложение с 2"

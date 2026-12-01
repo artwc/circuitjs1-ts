@@ -1687,6 +1687,7 @@
 "Split Wire Manually"="ワイヤーを手動で分割"
 "Start Test"="テストを開始"
 "Start/Stop Simulation"="シミュレーションの開始/停止"
+"Command Palette"="コマンドパレット"
 "Stop Test"="テストを停止"
 "Swap NO/NC"="NOとNCを入れ替え"
 "TD4 Add 2"="TD4 2の加算"
