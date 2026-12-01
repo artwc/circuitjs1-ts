@@ -606,7 +606,7 @@ export class UIManager {
     lastDevicePixelRatio: number = 0;
 
     static readonly MENUBARHEIGHT = 30;
-    static readonly TOOLBARHEIGHT = 40;
+    static readonly TOOLBARHEIGHT = 30;
     static VERTICALPANELWIDTH = 166; // default
     // the sidebar's width limits when the user drags its edge (see setSidebarWidth)
     static readonly MIN_SIDEBAR_WIDTH = 128;
