@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Crystal Model Calculator</title>
+<script>
+  const theme = localStorage.getItem('uiTheme');
+  if (theme === 'dark') {
+    document.documentElement.style.backgroundColor = '#1b1d21';
+    document.documentElement.style.color = '#c9d1d9';
+  }
+</script>
 </head>
 <body>
 In this simulator, crystals are modeled using

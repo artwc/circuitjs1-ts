@@ -9,7 +9,19 @@
   h1 { font-size: 28px; }
   h2 { margin-top: 28px; font-size: 20px; }
   .fine { color: #666; font-size: 14px; }
+
+  a {
+    color: #0066cc;
+    text-decoration: none;
+  }
 </style>
+  <script>
+    const theme = localStorage.getItem('uiTheme');
+    if (theme === 'dark') {
+      document.documentElement.style.backgroundColor = '#1b1d21';
+      document.documentElement.style.color = '#c9d1d9';
+    }
+  </script>
 </head>
 <body>
   <p><a href="about.html">&larr; Back to About</a></p>

@@ -2,7 +2,7 @@
 <style>
 body {
   font-family: Arial Unicode MS, Arial, sans-serif;
-  font-size: small;
+  font-size: 12px;
 }
 h3 {
   font-size: small;
@@ -12,9 +12,21 @@ p {
   margin: 0.35em 0;
 }
 .fine {
-  font-size: 9px;
+  font-size: 12px;
+}
+
+a {
+  color: #0066cc;
+  text-decoration: none;
 }
 </style>
+<script>
+  const theme = localStorage.getItem('uiTheme');
+  if (theme === 'dark') {
+    document.documentElement.style.backgroundColor = '#1b1d21';
+    document.documentElement.style.color = '#c9d1d9';
+  }
+</script>
 <div>
   <p>Simulator version <span class="ver"></span></p>
 
@@ -106,8 +118,8 @@ p {
   or contact artwc@qq.com. We will correct it promptly.</p>
 
   <h3>Policies and legal</h3>
-  <p><a href="privacy-policy.html" target="_blank">Privacy Policy</a> |
-  <a href="terms.html" target="_blank">Terms of Use and Policy</a></p>
+  <p><a href="privacy-policy.html">Privacy Policy</a> |
+  <a href="terms.html">Terms of Use and Policy</a></p>
 </div>
 <script>
   // Add version from versionString variable
