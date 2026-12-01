@@ -955,7 +955,7 @@
 "Depletion-load NMOS Inverter"="Depletion-Load-NMOS-Inverter"
 "Description"="Beschreibung"
 "Developer Mode"="Entwicklermodus"
-"Device has no external inputs/outputs!"="Gerät hat keine externen Ein-/Ausgänge!"
+"Device has no external inputs/outputs!"="Kann nicht erstellt werden, keine externen Ein-/Ausgangs-Pinbeschriftungen"
 "Differentiator (inverting)"="Differenzierer (invertiert)"
 "Disable Editing"="Bearbeitung deaktivieren"
 "Display Mode"="Anzeigemodus"
