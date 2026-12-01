@@ -16,6 +16,7 @@ export class HelperDialog extends Dialog {
 
         const vp = document.createElement("div");
         vp.style.width = "880px";
+        vp.style.maxWidth = "100%";
         this.dialogEl.appendChild(vp);
 
         const iframe = document.createElement("iframe");
@@ -28,6 +29,8 @@ export class HelperDialog extends Dialog {
         iframe.src = moduleBaseURL + "helper/" + localizedFile;
         iframe.width = "880";
         iframe.height = "650";
+        iframe.style.maxWidth = "100%";
+        iframe.style.maxHeight = "100%";
         iframe.scrolling = "auto";
         iframe.frameBorder = "0";
         vp.appendChild(iframe);

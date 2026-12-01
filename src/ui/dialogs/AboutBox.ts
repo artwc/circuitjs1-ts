@@ -31,6 +31,7 @@ export class AboutBox extends Dialog {
 
         const vp = document.createElement("div");
         vp.style.width = "560px";
+        vp.style.maxWidth = "100%";
         this.dialogEl.appendChild(vp);
 
         const iframe = document.createElement("iframe");
@@ -38,6 +39,8 @@ export class AboutBox extends Dialog {
         iframe.src = moduleBaseURL + (lang.toLowerCase().replace(/[_-].*$/, "") === "zh" ? "about_zh.html" : "about.html");
         iframe.width = "560";
         iframe.height = "600";
+        iframe.style.maxWidth = "100%";
+        iframe.style.maxHeight = "100%";
         iframe.scrolling = "auto";
         iframe.frameBorder = "0";
         vp.appendChild(iframe);
