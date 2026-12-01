@@ -68,14 +68,6 @@ function legalFiles(): Plugin {
   }
 }
 
-// Assets directory name, relative to build.outDir. The compiled JS/CSS bundle
-// lands here (mirroring GWT's per-module output directory, e.g. war/circuitjs1/).
-// ModuleBase.ts's runtime lookup of its own script URL finds them as siblings.
-// This directory can be freely renamed at deploy time (e.g. to a per-version
-// name like circuitjs81/) without touching any code, since nothing in the app
-// hardcodes this name.
-const assetsDir = 'circuitjs'
-
 // Puts everything the startup code imports statically (following imports
 // from src/main.ts) into one chunk. Otherwise rolldown gives each startup module
 // that a lazy chunk also imports its own chunk, so startup loads dozens of
@@ -94,12 +86,16 @@ function startupChunk(): CodeSplittingNameFunction {
         found.add(m)
         ctx.getModuleInfo(m)?.importedIds.forEach(visit)
       }
-      const main = path.join(tsRoot, 'src', 'main.ts')
+      // rolldown reports module ids with forward slashes on every platform, so the
+      // backslashes path.join() gives on Windows would match nothing and the group
+      // would capture no modules at all (the build then silently keeps automatic
+      // chunking).  Normalized here so the same startup chunk is built everywhere.
+      const main = path.join(tsRoot, 'src', 'main.ts').replace(/\\/g, '/')
       visit(main)
       found.delete(main)
       startup = found
     }
-    return startup.has(id) ? 'circuitjs' : null
+    return startup.has(id) ? 'chunk' : null
   }
 }
 
@@ -108,11 +104,9 @@ export default defineConfig({
   plugins: [serveTestDirs(), legalFiles()],
   server: {
     port: 8206,
-    host: true,
-    open: true
+    host: '127.0.0.1',
   },
   build: {
-    assetsDir,
     copyPublicDir: true,
     rolldownOptions: {
       // index.html is the only page with app code. The other static

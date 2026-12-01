@@ -86,7 +86,7 @@ export class MenuItem {
         if (!sub) return;
         const arrow = document.createElement('span');
         arrow.className = 'submenuArrow';
-        arrow.innerHTML = '&#9658;';
+        arrow.innerHTML = '&#8250;';
         li.appendChild(arrow);
         li.appendChild(sub.ul);
         if (!li.dataset.submenuHandlers) {
@@ -280,7 +280,7 @@ export class Menu {
     // tap can register as hover without a click ever firing, or leave the hover state stuck
     // since there's no mouseout when the finger lifts. Track visibility explicitly instead.
     addSubmenu(html: string, sub: Menu): HTMLLIElement {
-        const li = this.makeLi(html + '<span class="submenuArrow">&#9658;</span>');
+        const li = this.makeLi(html + '<span class="submenuArrow">&#8250;</span>');
         li.classList.add('hasSubmenu');
         li.appendChild(sub.ul);
         this.ul.appendChild(li);

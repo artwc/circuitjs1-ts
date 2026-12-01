@@ -428,11 +428,12 @@ td.gwt-MenuItem.open > .menuDropdown {
     font-size: 11px;
 }
 
-/* Arrow indicating a submenu */
+/* Arrow indicating a submenu (U+203A, set in Menus.ts).  Sized with the item text: at a
+   smaller size this thin chevron all but disappears next to 13px labels. */
 .submenuArrow {
     margin-left: auto;
     padding-left: 8px;
-    font-size: 10px;
+    font-size: 1em;
     color: var(--text-muted);
 }
 
@@ -1249,7 +1250,7 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
 }
 
 .toolbarButton {
-    font-size: 14px;
+    font-size: 18px;
     color: var(--text);
     padding: 1px;
     margin-right: 3px;
@@ -1259,11 +1260,29 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
 }
 
 .toolbarButton.svgIcon {
-    font-size: 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding-top: 1px;
+}
+
+.toolbarButton.svgIcon.undo svg,
+.toolbarButton.svgIcon.redo svg,
+.toolbarButton.svgIcon.zoomin svg,
+.toolbarButton.svgIcon.zoomout svg,
+.toolbarButton.svgIcon.zoom100 svg,
+.toolbarButton.svgIcon.cut svg,
+.toolbarButton.svgIcon.copy svg,
+.toolbarButton.svgIcon.paste svg,
+.toolbarButton.svgIcon.duplicate svg,
+.toolbarButton.svgIcon.search svg
+
+{
+    height: 20px;
+}
+
+.toolbarButton.svgIcon.WireElm svg {
+    height: 18px;
 }
 
 .toolbarButton.svgIcon svg,
@@ -1291,7 +1310,7 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
 }
 
 .toolbarModeLabel {
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text-muted);
     padding-left: 6px;
     padding-right: 10px;

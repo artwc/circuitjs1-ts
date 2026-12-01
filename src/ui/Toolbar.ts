@@ -108,7 +108,7 @@ export class Toolbar {
         iconLabel.title = Locale.LS(tooltip);
 
         // look and hover effect: .toolbarButton in style.css
-        iconLabel.classList.add('toolbarButton', 'svgIcon');
+        iconLabel.classList.add('toolbarButton', 'svgIcon', command.className);
 
         // Add a click handler to perform the action
         iconLabel.addEventListener('click', () => {
