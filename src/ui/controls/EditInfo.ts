@@ -112,6 +112,6 @@ export class EditInfo {
     }
 
     static makeLink(file: string, text: string): string {
-        return `<a href="${file}" target="_blank">${text}</a>`;
+        return `<a href="#" data-helper-file="${file}">${text}</a>`;
     }
 }

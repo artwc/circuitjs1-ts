@@ -1,7 +1,9 @@
-// SPDX-License-Identifier: GPL-2.0-or-later
-// Part of Circuit Simulator (a derivative work of CircuitJS1). See NOTICE for the
-// copyright statement, the attribution and the third-party notices.
-//
+/*
+    SPDX-License-Identifier: GPL-2.0-or-later
+    Part of Circuit Simulator (a derivative work of CircuitJS1). See NOTICE for the
+    copyright statement, the attribution and the third-party notices.
+*/
+
 // Stub for GWT's com.google.gwt.i18n.client.NumberFormat
 
 import { parseFloatStrict } from "./NumberParse";

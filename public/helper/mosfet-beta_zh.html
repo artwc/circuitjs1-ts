@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MOSFET Beta 参数</title>
+</head>
+<body>
+  <h1>MOSFET Beta 参数</h1>
+  <p>
+    我们使用名为“beta”的参数来描述 MOSFET 的特性。
+    默认值较小（20m），适用于信号 MOSFET。
+    要仿真功率 MOSFET，请使用较大的数值，如 80。
+  </p>
+  <p>
+    在饱和区， I<sub>ds</sub> = beta * (V<sub>gs</sub> - V<sub>t</sub>)<sup>2</sup>/2.
+  </p>
+  <p>
+    此工作表可根据 R<sub>DS</sub>（导通）计算特定 MOSFET 的 beta 值。
+  </p>
+  <script>
+    // Parses a value with an optional "m" (milli) or "u" (micro) suffix.
+    function units(x) {
+      x = x.trim();
+      if (x.match(/m$/)) {
+        return 0.001 * Number(x.replace(/m$/, ""));
+      }
+      if (x.match(/u$/)) {
+        return 1e-6 * Number(x.replace(/u$/, ""));
+      }
+      return Number(x);
+    }
+
+    function calc() {
+      const rds = units(document.getElementById('rds').value);
+      const vgs = units(document.getElementById('vgs').value);
+      const vt = units(document.getElementById('vt').value);
+      const beta = Math.abs(1 / (rds * (vgs - vt)));
+      document.getElementById('result').innerHTML = "beta = " + beta;
+    }
+  </script>
+  <form action="##">
+    R<sub>DS</sub>（导通） (&#x2126;) （使用典型值）: <input type="text" id="rds" oninput="calc()"><br>
+    测量时的 V<sub>GS</sub>（V）： <input type="text" id="vgs" oninput="calc()"><br>
+    阈值（V） （使用典型值）: <input type="text" id="vt" oninput="calc()"><br>
+  </form>
+  <div id="result"></div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<html lang="zh-CN">
+<meta name="viewport" content="width=820">
+<title>电路仿真器接口示例</title>
+<link rel="SHORTCUT ICON" href="favicon.ico">
+<body>
+<hr>
+<iframe id="circuitFrame" width=800 height=550 src="../index.html?startCircuit=jsinterface.txt"></iframe>
+<p>
+JavaScript 接口示例
+<p>
+您可以编写 JavaScript 代码，通过 iframe 与仿真器交互，但仿真器代码必须托管在同一网站（具有相同来源）。您的代码可以获取电路元件列表及每个元件的信息（例如节点电压和双端元件电流），
+并可设置外部电压节点的电压。
+<p>
+<button onclick="sim.setSimRunning(true)">开始</button>
+<button onclick="sim.setSimRunning(false)">停止</button>
+<button onclick="sim.setMaxTimeStep(sim.getMaxTimeStep()*2)">将时间步长加倍</button>
+<button onclick="sim.setMaxTimeStep(sim.getMaxTimeStep()/2)">将时间步长减半</button>
+<button onclick="exportCircuitToConsole()">将电路导出到控制台</button>
+<button onclick="importExportedCircuit()">导入已导出的电路</button>
+<button onclick="sim.getCircuitAsSVG()">将电路以 SVG 输出到控制台</button>
+<p>
+extsin 频率：
+<input id="freq" value="10" />
+<br>
+extsin 幅值：
+<input id="ampl" value="10" />
+<div id="info"></div>
+
+<script>
+
+// get iframe the simulator is running in.  Must have same origin as this file!
+var iframe = document.getElementById("circuitFrame");
+
+var sim;
+var freq, ampl;
+var elmList = [];
+
+function round(x) {
+  return Math.round(x*1000)/1000;
+}
+
+var exportedCircuit = null;
+
+function exportCircuitToConsole() {
+  exportedCircuit = sim.exportCircuit();
+  console.log(exportedCircuit);
+}
+
+function importExportedCircuit() {
+  if (exportedCircuit == null) {
+    alert("未找到已导出的电路。");
+    return;
+  }
+  // returns a promise, since the simulator may have to load code for some of the
+  // circuit's elements first.  the circuit has been read when it resolves
+  sim.importCircuit(exportedCircuit, false).then(() => console.log("imported"));
+}
+
+// called when simulator updates its display
+function didUpdate(sim) {
+  var info = document.getElementById("info");
+  info.innerHTML = "时间 = " + round(sim.getTime()) + "<br>运行中 = " + sim.isRunning();
+
+  // get voltage of labeled node "vsense"
+  var vsense = sim.getNodeVoltage("vsense");
+  info.innerHTML += "<br>V(vsense) = " + round(vsense);
+
+  freq = parseFloat(document.getElementById("freq").value);
+  ampl = parseFloat(document.getElementById("ampl").value);
+
+  var bstr = "";
+  var bval = 0;
+  var i;
+  for (i = 7; i >= 0; i--) {
+    var v = sim.getNodeVoltage("D" + i);
+    if (v > 2.5) {
+      bstr += "1";
+      bval = 2*bval+1;
+    } else {
+      bstr += "0";
+      bval = 2*bval;
+    }
+  }
+  info.innerHTML += "<br>counter value = " + bstr + " = " + bval;
+
+  var rcount = 0;
+
+  // go through list of elements
+  for (const elm of elmList) {
+    if (elm.getType() == "ResistorElm") {
+      // show info about each resistor
+      rcount++;
+      info.innerHTML += "<br>电阻器 " + rcount + " 电压差 = " + round(elm.getVoltageDiff());
+      info.innerHTML += "<br>电阻器 " + rcount + " 电流 = " + round(elm.getCurrent() * 1000) + " mA";
+    } else if (elm.getType() == "LabeledNodeElm") {
+      // show voltage of each labeled node
+      info.innerHTML += "<br>V(" + elm.getLabelName() + ") = " + round(elm.getVoltage(0));
+    }
+  }
+}
+
+// called when simulator analyzes a circuit (when a circuit is loaded or edited)
+function didAnalyze(sim) {
+  console.log("analyzed circuit");
+
+  // get the list of elements
+  elmList = sim.getElements();
+
+  // log some info about each one
+  for (const elm of elmList) {
+    console.log("elm " + elm.getType() + ", " + elm.getPostCount() + " posts");
+    console.log("elm info: " + elm.getInfo());
+  }
+}
+
+// called every timestep
+function didStep(sim) {
+  var t = sim.getTime();
+  var q = ampl*Math.sin(freq*Math.PI*2*t);
+
+  // set voltage of external voltage "extsin"
+  sim.setExtVoltage("extsin", ampl*Math.sin(freq*Math.PI*2*t));
+}
+
+function svgRendered(sim, svg) {
+  console.log(svg);
+}
+
+// callback called when simulation is done initializing
+function simLoaded() {
+  // get simulator object
+  sim = iframe.contentWindow.CircuitJS1;
+
+  // set up callbacks on update and timestep
+  sim.onupdate = didUpdate;
+  sim.ontimestep = didStep;
+  sim.onanalyze = didAnalyze;
+  sim.onsvgrendered = svgRendered;
+}
+
+// set up callback
+iframe.contentWindow.oncircuitjsloaded = simLoaded;
+
+</script>

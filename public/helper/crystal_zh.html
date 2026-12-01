@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>晶体模型计算器</title>
+</head>
+<body>
+在本仿真器中，晶体使用
+<a href="../index.html?ctz=CQAgjCCsCmC0YTAJgHQAZJqWgzADmSQBYw8BOSKS6tAKAGMRi0nIA2JvPVjlslMgHYkcMERBp0aMLQA2nbknYgcODkt4SpSiQyZEWSYirzij4wyjxtBZO-Yd28oiJLTTaAJxVqeJs8osbChEtADu-kzG+AG84fqGxsx+dBHJ5uCC6sapkRlERIo5tEA">此等效电路</a>.
+<p>
+要修改晶体参数，需要知道以下所有元件的数值。
+您可以将下面的数值作为起点，以得到所需频率的晶体。
+
+<p>
+
+<script>
+
+
+function units(x) {
+	 x = x.trim();
+   if (x.match(/m$/)) {
+       x = x.replace(/m$/, "");
+  	return .001 * x;
+   }
+   if (x.match(/u$/)) {
+       x = x.replace(/u$/, "");
+       return 1e-6 * x;
+   }
+   if (x.match(/n$/)) {
+       x = x.replace(/n$/, "");
+       return 1e-9 * x;
+   }
+   if (x.match(/p$/)) {
+       x = x.replace(/p$/, "");
+       return 1e-12 * x;
+   }
+   if (x.match(/f$/)) {
+       x = x.replace(/f$/, "");
+       return 1e-15 * x;
+   }
+   
+   return x;
+}
+
+function calc() {
+   var cp = units(document.getElementById('cp').value);
+   var cs = units(document.getElementById('cs').value);
+   var L = units(document.getElementById('L').value);
+   var r = units(document.getElementById('r').value);
+   var fs = 1/(2*Math.PI*Math.sqrt(L*cs));
+   //if (cl > 0)
+   //  fs = Math.sqrt((cs+cp+cl)/(L*(cs*cp+cs*cl)))/(Math.PI*2);
+   var fp = 1/(2*Math.PI*Math.sqrt(L*(cp*cs)/(cp+cs)));
+   document.getElementById('result').innerHTML = "串联谐振频率 = " + Math.round(fs) +
+     "  Hz <br>并联谐振频率 = " + Math.round(fp) +
+     " Hz <br>Q = " + Math.round(2*Math.PI*fp*L/r) +
+     "<br><a href=\"index.html?cct=$+1+5e-11+12.050203812241895+55+5+50%0A412+112+144+192+144+1+0\\s" +
+       cp + "\\s0+0\\s" + cs + "\\s0+0\\s" + L + "\\s0+0\\s" + r + "\" target=\"_blank\">使用这些参数的晶体</a>";
+}
+
+</script>
+
+<div id="result">
+
+</div>
+
+<script>calc(); </script>
+
+</body></html>

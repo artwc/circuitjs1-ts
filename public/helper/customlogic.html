@@ -15,22 +15,22 @@ When editing the model, you specify the inputs, the outputs, some info text (whi
 corner when hovering the mouse over a device), and the definition.
 </p><p>
 The inputs (and outputs) is a comma separated list of <b>short</b> pin labels (one or two characters max).  You can also
-specify inverted labels, like <tt>/Q</tt> for <span style="text-decoration: overline">Q</span>.  Example: <tt>A,B,/C,/D</tt>
+specify inverted labels, like /Q for <span style="text-decoration: overline">Q</span>.  Example: A,B,/C,/D
 </p><p>
-The definition is multiple lines of the form <i>input</i><tt>=</tt><i>output</i>.  The first <i>input</i> pattern that matches the
+The definition is multiple lines of the form <i>input</i>=<i>output</i>.  The first <i>input</i> pattern that matches the
 input pins is chosen, and the output pins are set to match the <i>output</i> pattern.  The pattern can contain bit values
-(<tt>0</tt>, <tt>1</tt>), transitions (<tt>+</tt>, <tt>-</tt>), wildcards/don't cares (<tt>?</tt>), and pattern letters
-(<tt>A</tt>, <tt>B</tt>, etc.).  The <i>input</i> has to be at least as long as the number of input pins.  If it's longer,
+(0, 1), transitions (+, -), wildcards/don't cares (?), and pattern letters
+(A, B, etc.).  The <i>input</i> has to be at least as long as the number of input pins.  If it's longer,
 than the additional pattern characters will be matched against the output pins; this allows you to create devices with state.
 </p><p>
-The output pattern can also contain <tt>_</tt> to indicate a high-impedance state.
+The output pattern can also contain _ to indicate a high-impedance state.
 </p><p>
 Examples: 
 </p><p>
 </p><h3> 3 input NAND: </h3>
 <p>
-Inputs: <tt>A,B,C</tt><br>
-Outputs: <tt>X</tt><br>
+Inputs: A,B,C<br>
+Outputs: X<br>
 Definition:</p><pre>111=0
 ???=1
 </pre>
@@ -39,8 +39,8 @@ If all three inputs are 1, the output is 0.  Otherwise, it's 1.
 </p><p>
 </p><h3>Full adder:</h3>
 <p>
-Inputs: <tt>A,B,C</tt><br>
-Outputs: <tt>S,C</tt><br>
+Inputs: A,B,C<br>
+Outputs: S,C<br>
 Definition:</p><pre>111=11
 110=10
 011=10
@@ -52,8 +52,8 @@ Definition:</p><pre>111=11
 </pre>
 <h3>SR Latch:</h3>
 <p>
-Inputs: <tt>S,R</tt><br>
-Outputs: <tt>Q,/Q</tt><br>
+Inputs: S,R<br>
+Outputs: Q,/Q<br>
 Definition:</p><pre>?? 00=10
 10 ??=10
 01 ??=01
@@ -73,8 +73,8 @@ line keeps the outputs the same otherwise.  (The first two letters match
 pins.  Spaces are ignored, but are added here for clarity.)
 </p><h3>D Flip Flop:</h3>
 <p>
-Inputs: <tt>D,Clk</tt><br>
-Outputs: <tt>Q,/Q</tt><br>
+Inputs: D,Clk<br>
+Outputs: Q,/Q<br>
 Definition:</p><pre>?? 00=10
 0+ ??=01
 1+ ??=10
@@ -85,8 +85,8 @@ The next two lines set the Q output to match the D input on a rising transition 
 line keeps the outputs the same otherwise.
 <h3>JK Flip Flop:</h3>
 <p>
-Inputs: <tt>J,K,Clk</tt><br>
-Outputs: <tt>Q,/Q</tt><br>
+Inputs: J,K,Clk<br>
+Outputs: Q,/Q<br>
 Definition:</p><pre>??? 00=10
 00- AB=AB
 10- ??=10
@@ -100,8 +100,8 @@ lines implement the JK flip flop logic
 on a negative transition of the clock.  The last line keeps the outputs the same otherwise.
 <h3>Digital Comparator:</h3>
 <p>
-Inputs: <tt>A2,A1,A0,B2,B1,B0</tt><br>
-Outputs: <tt>Eq,A&gt;,A&lt;</tt><br>
+Inputs: A2,A1,A0,B2,B1,B0<br>
+Outputs: Eq,A&gt;,A&lt;<br>
 Definition:</p><pre>ABC ABC=100
 1?? 0??=010
 A1? A0?=010
@@ -112,8 +112,8 @@ The first lines checks if the two inputs are equal.  The next three lines test i
 <p>
 <h3>3-Bit Counter:</h3>
 <p>
-Inputs: <tt>Clk</tt><br>
-Outputs: <tt>A,B,C</tt><br>
+Inputs: Clk<br>
+Outputs: A,B,C<br>
 Definition:</p><pre>+ AB0=AB1
 + A01=A10
 + 011=100
@@ -123,8 +123,8 @@ Definition:</p><pre>+ AB0=AB1
 This counter counts up on positive transition of the Clk input.  The first line handles counting up from 000, 010, 100, or 110.  The second line handles counting up from 001 or 101.  The next two lines handle 011 and 111.  The last line ensures that the output doesn't change unless the clock makes a positive transition.
 </p><h3> 3 input NAND with enable: </h3>
 <p>
-Inputs: <tt>A,B,C,En</tt><br>
-Outputs: <tt>X</tt><br>
+Inputs: A,B,C,En<br>
+Outputs: X<br>
 Definition:</p><pre>1111=0
 ???1=1
 ???0=_
@@ -134,8 +134,8 @@ Same as the 3 input NAND above, except that the output goes into a high-impedanc
 </p><p>
 </p><h3> Tri-state buffer: </h3>
 <p>
-Inputs: <tt>A,En</tt><br>
-Outputs: <tt>X</tt><br>
+Inputs: A,En<br>
+Outputs: X<br>
 Definition:</p><pre>A1=A
 ?0=_
 </pre>

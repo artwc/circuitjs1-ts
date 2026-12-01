@@ -24,6 +24,7 @@ import { CircuitElm } from "../../core/CircuitElm";
 import { VoltageElm } from "../../elements/source/VoltageElm";
 import type { Editable } from "../controls/Editable";
 import { EditInfo } from "../controls/EditInfo";
+import { HelperDialog } from "./HelperDialog";
 import { Locale } from "../../util/Locale";
 import { parseFloatStrict } from "../../util/NumberParse";
 
@@ -76,6 +77,14 @@ export class EditDialog extends Dialog {
         }
 
         this.dialogEl.innerHTML = "";
+        this.dialogEl.addEventListener("click", (e: MouseEvent) => {
+            const target = e.target as HTMLElement | null;
+            const link = target?.closest<HTMLElement>("[data-helper-file]");
+            if (!link)
+                return;
+            e.preventDefault();
+            new HelperDialog(link.dataset.helperFile!);
+        });
 
         const titleEl = document.createElement("h3");
         titleEl.textContent = Locale.LS(title);

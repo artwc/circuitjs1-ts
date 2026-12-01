@@ -34,7 +34,8 @@ export class AboutBox extends Dialog {
         this.dialogEl.appendChild(vp);
 
         const iframe = document.createElement("iframe");
-        iframe.src = moduleBaseURL + "about.html";
+        const lang = this.getLanguage();
+        iframe.src = moduleBaseURL + (lang.toLowerCase().replace(/[_-].*$/, "") === "zh" ? "about_zh.html" : "about.html");
         iframe.width = "560";
         iframe.height = "600";
         iframe.scrolling = "auto";
@@ -49,6 +50,20 @@ export class AboutBox extends Dialog {
         vp.appendChild(okButton);
 
         this.show();
+    }
+
+    private getLanguage(): string {
+        const queryLang = new URLSearchParams(window.location.search).get("lang");
+        if (queryLang)
+            return queryLang;
+
+        try {
+            const storedLang = window.localStorage.getItem("language");
+            if (storedLang)
+                return storedLang;
+        } catch (e) {}
+
+        return Locale.language();
     }
 }
 

@@ -39,7 +39,9 @@ Use your real name and a reachable address; the trailer must match the commit's 
   `Copyright (C) Paul Falstad and Iain Sharp` notices and the third-party headers in
   `src/matrix/` (EJML, Apache-2.0), `src/util/Polygon.ts` / `Rectangle.ts` (OpenJDK) and
   `src/util/StringTokenizer.ts` (GNU Classpath).
-- New files should start with an `SPDX-License-Identifier: GPL-2.0-or-later` line.
+- New files should start with an `SPDX-License-Identifier: GPL-2.0-or-later` line and the project
+  copyright line — see [AGENTS.md](AGENTS.md) for the exact header and the rules about files ported
+  from upstream.
 - If you add a third-party component, add it to [NOTICE](NOTICE) section 7 with its licence, and
   check that the licence is compatible with GPLv3 (which is what the combined work is distributed
   under — see the EJML note in NOTICE).

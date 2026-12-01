@@ -83,7 +83,7 @@ Query parameters change the startup behaviour. Append them to the page URL:
 ```
 
 The simulator can also interface with your own JavaScript — see
-[`public/jsinterface.html`](public/jsinterface.html) (served at `/jsinterface.html`).
+[`public/helper/jsinterface.html`](public/helper/jsinterface.html) (served at `/helper/jsinterface.html`).
 
 See [docs/INTERNALS.md](docs/INTERNALS.md) for how the simulator works internally, and
 [docs/FORMAT.md](docs/FORMAT.md) for the circuit-file format it reads.

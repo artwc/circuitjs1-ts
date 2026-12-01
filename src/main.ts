@@ -1,7 +1,10 @@
+/*
+    SPDX-License-Identifier: GPL-2.0-or-later
+    Part of Circuit Simulator (a derivative work of CircuitJS1). See NOTICE for the
+    copyright statement, the attribution and the third-party notices.
+*/
+
 /// <reference types="vite/client" />
-// SPDX-License-Identifier: GPL-2.0-or-later
-// Part of Circuit Simulator (a derivative work of CircuitJS1). See NOTICE for the
-// copyright statement, the attribution and the third-party notices.
 import { CirSim } from "./core/CirSim";
 import { SimulationManager } from "./core/SimulationManager";
 import { UIManager } from "./ui/UIManager";
