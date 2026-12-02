@@ -49,6 +49,7 @@ export class Toolbar {
         this.element.appendChild(this.createIconButton(icons.clone,  "Duplicate", new MyCommand("edit", "duplicate")));
         this.element.appendChild(this.createIconButton(icons.search, "Find Component/Command...", new MyCommand("edit", "search")));
 
+        this.element.appendChild(this.createActionButton(icons.lightDark, "Dark Mode", () => UIManager.theUI.toggleDarkMode()));
         this.element.appendChild(this.createIconButton(icons.zoom11,  "Zoom 100%", new MyCommand("zoom", "zoom100")));
         this.element.appendChild(this.createIconButton(icons.zoomIn,  "Zoom In", new MyCommand("zoom", "zoomin")));
         this.element.appendChild(this.createIconButton(icons.zoomOut, "Zoom Out", new MyCommand("zoom", "zoomout")));
@@ -99,6 +100,16 @@ export class Toolbar {
     private createIconButtonForClass(iconSvg: string, cls: string): HTMLElement {
         const app = CirSim.theApp;
         return this.createIconButton(iconSvg, app.getLabelTextForClass(cls) ?? cls, new MyCommand("main", cls));
+    }
+
+    // a plain button that runs an action directly, without a menu command
+    private createActionButton(iconSvg: string, tooltip: string, action: () => void): HTMLElement {
+        const iconLabel = document.createElement('span');
+        iconLabel.innerHTML = iconSvg;
+        iconLabel.title = Locale.LS(tooltip);
+        iconLabel.classList.add('toolbarButton', 'svgIcon');
+        iconLabel.addEventListener('click', action);
+        return iconLabel;
     }
 
     private createIconButton(iconSvg: string, tooltip: string, command: MyCommand): HTMLElement {

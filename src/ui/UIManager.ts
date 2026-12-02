@@ -2522,6 +2522,19 @@ export class UIManager {
         Scrollbar.redrawAll();
     }
 
+    // Toolbar button: flip between the dark and light UI theme, and along with it the
+    // White Background option, so the circuit canvas goes black with the dark UI and white with the light.
+    toggleDarkMode(): void {
+        const root = document.documentElement;
+        const isDark = root.dataset.theme === "dark" ||
+            (root.dataset.theme !== "light" && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+        const goDark = !isDark;
+        this.setTheme(goDark ? "dark" : "light");
+        // toggle() runs the White Background command too (rescales scopes, saves the option)
+        if (this.menus.printableCheckItem.getState() === goDark)
+            this.menus.printableCheckItem.toggle();
+    }
+
     setOptionInStorage(key: string, val: boolean): void {
         try {
             localStorage.setItem(key, val ? "true" : "false");

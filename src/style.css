@@ -1026,7 +1026,7 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
 }
 
 .componentSearchInput {
-    width: 240px;
+    width: 200px;
     height: 22px;
     box-sizing: border-box;
     padding: 0 9px;
