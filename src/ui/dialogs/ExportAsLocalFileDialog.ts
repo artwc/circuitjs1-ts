@@ -102,7 +102,7 @@ export class ExportAsLocalFileDialog extends Dialog {
                 + pad(now.getHours())
                 + pad(now.getMinutes())
                 + pad(now.getSeconds());
-            fname = "circuitjs-" + ts + ".txt";
+            fname = "artwc-circuit-" + ts + ".txt";
         }
         tb.value = fname;
 

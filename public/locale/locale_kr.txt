@@ -1083,6 +1083,8 @@
 "Zoom 100%"="100% 확대/축소"
 "Zoom In"="확대"
 "Zoom Out"="축소"
+"Dark Mode"="다크 모드"
+"Switch Native Language"="모국어 전환"
 "analog switch"="아날로그 스위치"
 "analog switch (SPDT)"="아날로그 스위치 (SPDT)"
 "audio input"="오디오 입력"

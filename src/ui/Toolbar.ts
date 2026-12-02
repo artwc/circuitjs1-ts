@@ -38,6 +38,8 @@ export class Toolbar {
     private globalPopupCloserInstalled = false;
 
     constructor() {
+        const splitter = document.createElement('div');
+        splitter.className = 'spliter';
         this.element = document.createElement('div');
         this.element.className = 'toolbar';  // colors and layout: style.css
 
@@ -47,16 +49,16 @@ export class Toolbar {
         this.element.appendChild(this.createIconButton(icons.copy,   "Copy", new MyCommand("edit", "copy")));
         this.element.appendChild(this.createIconButton(icons.paste,  "Paste", new MyCommand("edit", "paste")));
         this.element.appendChild(this.createIconButton(icons.clone,  "Duplicate", new MyCommand("edit", "duplicate")));
+        this.element.appendChild(splitter.cloneNode(true));
         this.element.appendChild(this.createIconButton(icons.search, "Find Component/Command...", new MyCommand("edit", "search")));
-
-        this.element.appendChild(this.createActionButton(icons.lightDark, "Dark Mode", () => UIManager.theUI.toggleDarkMode()));
         this.element.appendChild(this.createIconButton(icons.zoom11,  "Zoom 100%", new MyCommand("zoom", "zoom100")));
         this.element.appendChild(this.createIconButton(icons.zoomIn,  "Zoom In", new MyCommand("zoom", "zoomin")));
         this.element.appendChild(this.createIconButton(icons.zoomOut, "Zoom Out", new MyCommand("zoom", "zoomout")));
+        this.element.appendChild(splitter.cloneNode(true));
+        this.element.appendChild(this.createActionButton(icons.lightDark, "Dark Mode", () => UIManager.theUI.toggleDarkMode()));
+        this.element.appendChild(this.createActionButton(icons.language, "Switch Native Language", () => Locale.toggleLanguage()));
 
-        const splitter = document.createElement('div');
-        splitter.className = 'spliter';
-        this.element.appendChild(splitter)
+        this.element.appendChild(splitter.cloneNode(true));
 
         this.element.appendChild(this.createIconButtonForClass(icons.wire, "WireElm"));
         this.resistorButton = this.createIconButtonForClass(icons.resistor, "ResistorElm");

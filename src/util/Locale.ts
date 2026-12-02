@@ -155,6 +155,57 @@ export class Locale {
         return localizationMap;
     }
 
+    // language codes that have a locale_<code>.txt catalog
+    private static readonly supportedLanguages = ["csx", "da", "de", "en", "es", "fi", "fr", "it", "ja", "kr",
+                                                  "nb", "pl", "pt", "ru", "zh-tw", "zh"];
+
+    // the language whose catalog is loaded; set by load()
+    static currentLanguage = "en";
+
+    // "zh-TW" -> "zh-tw", "ko" -> "kr" (the file name), any other region is dropped: "de-AT" -> "de"
+    static normalizeLanguage(lang: string): string {
+        const l = lang.toLowerCase();
+        if (l === "zh-tw" || l === "zh-cht")
+            return "zh-tw";
+        const base = l.replace(/-.*/, "");
+        return base === "ko" ? "kr" : base;
+    }
+
+    // The user's native language, by priority: the operating system's language, then the
+    // browser's languages. The first one that has a catalog wins; English otherwise.
+    static nativeLanguage(): string {
+        const candidates: string[] = [];
+        try {
+            candidates.push(Intl.DateTimeFormat().resolvedOptions().locale);
+        } catch (e) {}
+        const nav = navigator as any;
+        if (nav.languages)
+            candidates.push(...nav.languages);
+        if (nav.language)
+            candidates.push(nav.language);
+        for (const c of candidates) {
+            if (!c)
+                continue;
+            const lang = Locale.normalizeLanguage(c);
+            if (Locale.supportedLanguages.includes(lang))
+                return lang;
+        }
+        return "en";
+    }
+
+    // Toolbar button: switch between the native language and English. The choice is stored
+    // in "language" (the key Options -> Change Language uses) and the page reloads, because
+    // the UI text is translated once at startup. A ?lang= in the URL would override it, so it is dropped.
+    static toggleLanguage(): void {
+        const target = Locale.currentLanguage === "en" ? Locale.nativeLanguage() : "en";
+        try {
+            window.localStorage.setItem("language", target);
+        } catch (e) {}
+        const url = new URL(window.location.href);
+        url.searchParams.delete("lang");
+        window.location.href = url.toString();
+    }
+
     // Ported from circuitjs1.java: circuitjs1.loadLocale()
     static async load(): Promise<void> {
         const qp = new URLSearchParams(window.location.search);
@@ -164,19 +215,17 @@ export class Locale {
             try {
                 stor = window.localStorage;
             } catch (e) {}
+            // an explicit choice: Change Language or the toolbar button
             if (stor != null)
                 lang = stor.getItem("language");
             if (lang == null)
-                lang = Locale.language();
+                lang = Locale.nativeLanguage();
         }
 
         console.log("got language " + lang);
 
-        // check for Taiwan Chinese. Otherwise, strip the region code
-        if (lang.toLowerCase() === "zh-tw" || lang.toLowerCase() === "zh-cht")
-            lang = "zh-tw";
-        else
-            lang = lang.replace(/-.*/, "");
+        lang = Locale.normalizeLanguage(lang);
+        Locale.currentLanguage = lang;
         // tell the browser which language the UI is in (hyphenation, screen readers)
         document.documentElement.lang = lang;
 

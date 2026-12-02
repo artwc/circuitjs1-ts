@@ -1115,6 +1115,8 @@
 "Zoom 100%"="Zoomaa 100%"
 "Zoom In"="Zoomaa +"
 "Zoom Out"="Zoomaa -"
+"Dark Mode"="Tumma tila"
+"Switch Native Language"="Vaihda äidinkieli"
 "Current Circuit:"="Nykyinen piiri:"
 "(A-M-drag)"="(Alt+M+Vedä)"
 "(Ctrl-drag)"="(Ctrl+Vedä)"

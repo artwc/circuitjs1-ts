@@ -757,6 +757,8 @@
 "Zoom 100%"="Zoom 100%"
 "Zoom In"="Zoom +"
 "Zoom Out"="Zoom -"
+"Dark Mode"="Dunkler Modus"
+"Switch Native Language"="Muttersprache umschalten"
 "Current Circuit:"="Aktuelle Schaltung:"
 "(A-M-drag)"="Alt+M+Ziehen"
 "(Ctrl-drag)"="Strg+Ziehen"

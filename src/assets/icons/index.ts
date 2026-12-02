@@ -22,6 +22,7 @@ import zoom11Svg from "./zoom11.svg?raw";
 import zoomInSvg from "./zoom-in.svg?raw";
 import zoomOutSvg from "./zoom-out.svg?raw";
 import lightDarkSvg from "./light-dark.svg?raw";
+import languageSvg from "./language.svg?raw";
 import wireSvg from "./wire.svg?raw";
 import resistorSvg from "./resistor.svg?raw";
 import euroResistorSvg from "./euro-resistor.svg?raw";
@@ -64,6 +65,7 @@ export const icons = {
     zoomIn: zoomInSvg,
     zoomOut: zoomOutSvg,
     lightDark: lightDarkSvg,
+    language: languageSvg,
     wire: wireSvg,
     resistor: resistorSvg,
     euroResistor: euroResistorSvg,
