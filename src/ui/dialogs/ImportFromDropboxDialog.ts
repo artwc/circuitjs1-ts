@@ -37,21 +37,24 @@ export class ImportFromDropboxDialog extends Dialog {
         ImportFromDropboxDialog.sim.savedFlag = true;
     }
 
-    static doDropboxImport(link: string): void {
+    static async doDropboxImport(link: string): Promise<void> {
+        let loading: Promise<void> | null = null;
         try {
             const xhr = new XMLHttpRequest();
             xhr.addEventListener("load", function reqListener() {
                 const text = xhr.responseText;
-                ImportFromDropboxDialog.doLoadCallback(text);
+                loading = ImportFromDropboxDialog.doLoadCallback(text);
             });
             xhr.open("GET", link, false);
             xhr.send();
         }
         catch (err) {
         }
+        // the request is synchronous, but the circuit is read asynchronously
+        await loading;
     }
 
-    static doImportDropboxLink(link: string, validateIsDropbox: boolean): void {
+    static async doImportDropboxLink(link: string, validateIsDropbox: boolean): Promise<void> {
         if (validateIsDropbox && link.indexOf("https://www.dropbox.com/") != 0) {
             window.alert(Locale.LS("Dropbox links must start https://www.dropbox.com/"));
             return;
@@ -59,7 +62,7 @@ export class ImportFromDropboxDialog extends Dialog {
         // Work-around to allow CORS access to dropbox links - see
         // https://www.dropboxforum.com/t5/API-support/CORS-issue-when-trying-to-download-shared-file/m-p/82466
         link = link.replace("www.dropbox.com", "dl.dropboxusercontent.com");
-        ImportFromDropboxDialog.doDropboxImport(link);
+        await ImportFromDropboxDialog.doDropboxImport(link);
     }
 
     constructor(csim: CirSim) {

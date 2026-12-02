@@ -1004,12 +1004,6 @@ export class UIManager {
 
         this.registerKeyHandlers();
 
-        window.addEventListener('beforeunload', (event) => {
-            // there is a bug in electron that makes it impossible to close the app if this warning is given
-            if (this.app.isModified() && !(CirSim as any).isElectron())
-                event.returnValue = Locale.LS("Are you sure?  There are unsaved changes.");
-        });
-
         this.setColors(positiveColor, negativeColor, neutralColor, selectColor, currentColor);
         if (!running)
             this.setSimRunning(false);

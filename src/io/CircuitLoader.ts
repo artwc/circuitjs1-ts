@@ -135,6 +135,7 @@ export class CircuitLoader {
         const missing = ElementFactory.missing(CirSim.classesUsedBy(text));
         if (missing.length === 0 && this.pendingRead == null) {
             this.readCircuitNow(text, flags);
+            this.app.undoManager?.writeRecoveryToStorage();
             return;
         }
         const loading = ElementFactory.ensureLoaded(missing);
@@ -156,6 +157,7 @@ export class CircuitLoader {
             if (this.pendingRead === read)
                 this.pendingRead = null;
         }
+        this.app.undoManager?.writeRecoveryToStorage();
     }
 
     // read a circuit whose element classes are all loaded: one that came from this session,

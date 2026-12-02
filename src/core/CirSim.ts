@@ -235,19 +235,27 @@ export class CirSim {
         let selectColor: string | null = null;
         let currentColor: string | null = null;
         let mouseModeReq: string | null = null;
+        // a circuit given in the URL: the local save is held until it's modified
+        let urlCircuit = false;
 
         try {
             let cct = qp.getValue("cct");
-            if (cct != null)
+            if (cct != null) {
                 this.startCircuitText = cct.replace(/%24/g, "$");
+                urlCircuit = true;
+            }
             if (this.startCircuitText == null)
                 this.startCircuitText = CirSim.getElectronStartCircuitText();
             const ctz = qp.getValue("ctz");
-            if (ctz != null)
+            if (ctz != null) {
                 this.startCircuitText = this.decompress(ctz);
+                urlCircuit = true;
+            }
             this.startCircuit = qp.getValue("startCircuit");
             this.startLabel   = qp.getValue("startLabel");
             this.startCircuitLink = qp.getValue("startCircuitLink");
+            if (this.startCircuit != null || this.startCircuitLink != null)
+                urlCircuit = true;
             running = qp.getBooleanValue("running", true);
             positiveColor = qp.getValue("positiveColor");
             negativeColor = qp.getValue("negativeColor");
@@ -256,6 +264,11 @@ export class CirSim {
             currentColor  = qp.getValue("currentColor");
             mouseModeReq  = qp.getValue("mouseMode");
         } catch (e) {}
+
+        if (urlCircuit) {
+            this.undoManager.holdForUrlCircuit();
+            CirSim.clearUrlCircuitParams();
+        }
 
         this.transform = [0, 0, 0, 0, 0, 0];
         this.shortcuts = new Map();
@@ -291,19 +304,27 @@ export class CirSim {
             if (electronFileName != null)
                 this.setCircuitTitle(electronFileName);
             this.unsavedChanges = false;
+            if (urlCircuit)
+                this.undoManager.urlCircuitLoaded();
         } else {
             if (this.stopMessage == null && this.startCircuitLink != null) {
                 this.loader.readCircuit("");
                 this.menus.getSetupList(false);
                 (window as any).ImportFromDropboxDialog?.setSim(this);
-                (window as any).ImportFromDropboxDialog?.doImportDropboxLink(this.startCircuitLink, false);
-            } else {
+                await (window as any).ImportFromDropboxDialog?.doImportDropboxLink(this.startCircuitLink, false);
+                this.undoManager.urlCircuitLoaded();
+            } else if (this.stopMessage == null && this.startCircuit != null) {
                 this.loader.readCircuit("");
-                if (this.stopMessage == null && this.startCircuit != null) {
-                    this.menus.getSetupList(false);
-                    this.menus.readSetupFile(this.startCircuit, this.startLabel);
-                } else
-                    this.menus.getSetupList(true);
+                this.menus.getSetupList(false);
+                await this.menus.readSetupFile(this.startCircuit, this.startLabel);
+                this.undoManager.urlCircuitLoaded();
+            } else {
+                // no circuit in the URL: restore the last save (if any)
+                if (!urlCircuit && this.recovery != null)
+                    await this.undoManager.restoreRecovery();
+                else
+                    this.loader.readCircuit("");
+                this.menus.getSetupList(true);
             }
         }
 
@@ -441,6 +462,16 @@ export class CirSim {
 
     static isElectron(): boolean {
         return (window as any).openFile != undefined;
+    }
+
+    // remove the circuit-carrying parameters from the address bar, so a reload doesn't reload them
+    static clearUrlCircuitParams(): void {
+        try {
+            const url = new URL(window.location.href);
+            for (const key of ["cct", "ctz", "startCircuit", "startLabel", "startCircuitLink"])
+                url.searchParams.delete(key);
+            window.history.replaceState(window.history.state, "", url.toString());
+        } catch (e) {}
     }
 
     static getElectronStartCircuitText(): string | null {

@@ -212,7 +212,7 @@ export class LinkElm extends GraphicElm {
             return;
         }
         if (this.opens === LinkElm.OPEN_SAME_TAB) {
-            window.location.href = full;   // beforeunload warns about unsaved changes
+            window.location.href = full;   // the circuit is autosaved, so nothing is lost
             return;
         }
         // load the file as a circuit here, with a history entry so Back returns.

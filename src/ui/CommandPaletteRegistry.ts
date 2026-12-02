@@ -240,7 +240,7 @@ export class CommandPaletteRegistry {
         CommandPaletteRegistry.add("file:exportassvg", "Save As SVG...", "File", "export svg vector", "file", "exportassvg");
         CommandPaletteRegistry.add("file:createsubcircuit", "Create Subcircuit...", "File", "subcircuit create", "file", "createsubcircuit");
         CommandPaletteRegistry.add("file:dcanalysis", "Find DC Operating Point", "File", "dc analysis operating point", "file", "dcanalysis");
-        CommandPaletteRegistry.add("file:recover", "Recover Auto-Save", "File", "recover autosave restore", "file", "recover");
+        CommandPaletteRegistry.add("file:recover", "Recover Last Save", "File", "recover autosave restore", "file", "recover");
         CommandPaletteRegistry.add("file:print", "Print...", "File", "print " + cm + "P", "file", "print");
         CommandPaletteRegistry.add("view:fullscreen", "Toggle Full Screen", "View", "fullscreen", "view", "fullscreen");
         CommandPaletteRegistry.add("file:about", "About...", "File", "about help", "file", "about");

@@ -131,6 +131,12 @@ export class Toolbar {
             } else
                 command.execute();
         });
+        // Prevent the context menu from appearing on right-click, since we don't have any right-click actions for toolbar buttons
+        iconLabel.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            e.stopPropagation();
+        });
+
 
         // Track buttons that belong to the "main" command group
         if (command.getMenuName() === "main") {

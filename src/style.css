@@ -1255,8 +1255,10 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
     color: var(--text);
     padding: 0 3px;
     border-radius: var(--radius-sm);
+    -webkit-user-select: none;
+    user-select: none;
     cursor: pointer;
-    touch-action: none;
+    /*touch-action: none;*/
 }
 
 .toolbarButton.svgIcon {

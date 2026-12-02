@@ -519,7 +519,7 @@ export class Menus {
         fileMenu.addCommand(iconHtml("microchip", "Create Subcircuit..."),              "file", "createsubcircuit");
         fileMenu.addCommand(iconHtml("magic", "Find DC Operating Point"),               "file", "dcanalysis");
         fileMenu.addMenuItem(this.recoverItem,
-            iconHtml("back-in-time", "Recover Auto-Save"), "file", "recover");
+            iconHtml("back-in-time", "Recover Last Save"), "file", "recover");
         fileMenu.addMenuItem(this.printItem,
             shortcutHtml("print", "Print...", Locale.LS(ck + "P")), "file", "print");
         fileMenu.addSeparator();
@@ -934,16 +934,17 @@ export class Menus {
         }
     }
 
-    readSetupFile(str: string, title: string | null): void {
+    readSetupFile(str: string, title: string | null): Promise<void> {
         console.log(str);
         (this.app as any).resetEditingContext?.();
         // don't avoid caching here, it's unnecessary and makes offline PWA's not work
         const url = moduleBaseURL + 'circuits/' + str;
-        (this.app as any).loader?.loadFileFromURL(url);
+        const loaded: Promise<void> = (this.app as any).loader?.loadFileFromURL(url) ?? Promise.resolve();
         if (title != null)
             this.app.setCircuitTitle(title);
         this.app.unsavedChanges = false;
         this.app.savedFlag = true;
+        return loaded;
     }
 
     // ---- Private helpers ----
