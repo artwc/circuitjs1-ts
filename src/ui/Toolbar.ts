@@ -54,7 +54,7 @@ export class Toolbar {
         this.element.appendChild(this.createIconButton(icons.zoomOut, "Zoom Out", new MyCommand("zoom", "zoomout")));
 
         const splitter = document.createElement('div');
-        splitter.style.cssText = 'margin: 0 10px; border-left: 2px solid var(--border-strong); height: 16px;';
+        splitter.className = 'spliter';
         this.element.appendChild(splitter)
 
         this.element.appendChild(this.createIconButtonForClass(icons.wire, "WireElm"));

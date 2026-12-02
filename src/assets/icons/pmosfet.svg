@@ -1,40 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="_图层_1" data-name="图层_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 24 24">
-  <!-- Generator: Adobe Illustrator 29.6.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 207)  -->
-  <defs>
-    <style>
-      .st0 {
-        stroke-width: .32px;
-      }
-
-      .st0, .st1 {
-        stroke: currentColor;
-        stroke-miterlimit: 1.3;
-      }
-
-      .st1 {
-        fill: none;
-        stroke-linecap: round;
-        stroke-width: 1.5px;
-      }
-    </style>
-  </defs>
-  <path class="st1" d="M20.3,6.81V1.62"/>
-  <path class="st1" d="M20.3,17.19v5.19"/>
-  <path class="st1" d="M20.3,17.19h-8.14"/>
-  <path class="st1" d="M20.3,6.81h-8.14"/>
-  <path class="st1" d="M12.16,17.19v-1.62"/>
-  <path class="st1" d="M12.16,13.62v-1.62"/>
-  <path class="st1" d="M12.16,12v-1.62"/>
-  <path class="st1" d="M12.16,8.43v-1.62"/>
-  <path class="st1" d="M12.16,17.19v1.62"/>
-  <path class="st1" d="M12.16,6.81v-1.62"/>
-  <path class="st1" d="M20.3,6.81v5.19"/>
-  <path class="st1" d="M20.3,12h-8.14"/>
-  <path class="st0" d="M20.3,12l-3.89-1.62v3.24l3.89-1.62Z"/>
-  <path class="st1" d="M1.73,12h6.49"/>
-  <path class="st1" d="M8.22,5.19v13.62"/>
-  <path class="st0" d="M21.27,1.62c0,.54-.44.97-.97.97-.54,0-.97-.44-.97-.97,0-.54.44-.97.97-.97.53,0,.97.43.97.96h0Z"/>
-  <path class="st0" d="M21.27,22.38c0,.54-.44.97-.97.97-.54,0-.97-.44-.97-.97,0-.54.44-.97.97-.97.53,0,.97.43.97.96h0Z"/>
-  <path class="st0" d="M2.7,12c0,.54-.44.97-.97.97-.54,0-.97-.44-.97-.97,0-.54.44-.97.97-.97.53,0,.97.43.97.96h0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,6.81V1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,17.19v5.19"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,17.19h-8.14"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,6.81h-8.14"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M12.16,17.19v-1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M12.16,13.62v-1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M12.16,12v-1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M12.16,8.43v-1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M12.16,17.19v1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M12.16,6.81v-1.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,6.81v5.19"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,12h-8.14"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M1.73,12h6.49"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M8.22,5.19v13.62"/>
+  <path stroke="currentColor" stroke-linecap='round' stroke-width='1.8' d="M20.3,12l-3.89-1.62v3.24l3.89-1.62Z"/>
 </svg>
