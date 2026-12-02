@@ -55,8 +55,13 @@ export class Toolbar {
         this.element.appendChild(this.createIconButton(icons.zoomIn,  "Zoom In", new MyCommand("zoom", "zoomin")));
         this.element.appendChild(this.createIconButton(icons.zoomOut, "Zoom Out", new MyCommand("zoom", "zoomout")));
         this.element.appendChild(splitter.cloneNode(true));
-        this.element.appendChild(this.createActionButton(icons.lightDark, "Dark Mode", () => UIManager.theUI.toggleDarkMode()));
-        this.element.appendChild(this.createActionButton(icons.language, "Switch Native Language", () => Locale.toggleLanguage()));
+        if(document.fullscreenEnabled === true) {
+            this.element.appendChild(this.createActionButton(icons.fullScreen, "Switch Screen", () => UIManager.theUI.toggleFullScreenMode()));
+        }
+        this.element.appendChild(this.createActionButton(icons.lightDark, "Switch Color Mode", () => UIManager.theUI.toggleDarkMode()));
+        if(Locale.nativeLanguage() !== 'en') {
+            this.element.appendChild(this.createActionButton(icons.language, "Switch Native Language", () => Locale.toggleLanguage()));
+        }
 
         this.element.appendChild(splitter.cloneNode(true));
 

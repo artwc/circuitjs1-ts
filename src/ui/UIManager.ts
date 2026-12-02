@@ -852,7 +852,6 @@ export class UIManager {
         this.toolbar.element.style.top = mbh + 'px';
         this.toolbar.element.style.right = vpw + 'px';
         this.toolbar.element.style.height = UIManager.TOOLBARHEIGHT + 'px';
-        this.toolbar.element.style.overflow = 'hidden';
         this.layoutPanel.appendChild(this.toolbar.element);
 
         // canvas wrapper: fills space below toolbar, left of sidebar
@@ -2527,6 +2526,18 @@ export class UIManager {
         // toggle() runs the White Background command too (rescales scopes, saves the option)
         if (this.menus.printableCheckItem.getState() === goDark)
             this.menus.printableCheckItem.toggle();
+    }
+
+    toggleFullScreenMode() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch((err) => {
+                this.app.console(`Error attempting to enable full-screen mode: ${err.message} (${err.name})`);
+            });
+        } else {
+            document.exitFullscreen().catch((err) => {
+                this.app.console(`Error attempting to exit full-screen mode: ${err.message} (${err.name})`);
+            });
+        }
     }
 
     setOptionInStorage(key: string, val: boolean): void {

@@ -52,6 +52,7 @@ import xnorGateSvg from "./xnor-gate.svg?raw";
 import inverterSvg from "./inverter.svg?raw";
 import opAmpTopSvg from "./op-amp-top.svg?raw";
 import opAmpBottomSvg from "./op-amp-bottom.svg?raw";
+import fullScreenSvg from "./full-screen.svg?raw";
 
 export const icons = {
     undo: undoSvg,
@@ -95,4 +96,5 @@ export const icons = {
     inverter: inverterSvg,
     opAmpTop: opAmpTopSvg,
     opAmpBottom: opAmpBottomSvg,
+    fullScreen: fullScreenSvg,
 } as const;

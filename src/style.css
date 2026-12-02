@@ -1329,6 +1329,9 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
     padding-right: 10px;
     white-space: nowrap;
     line-height: 26px;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* variant popup of a toolbar button (capacitor kinds, gate kinds, ...) */
