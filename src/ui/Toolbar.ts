@@ -43,6 +43,10 @@ export class Toolbar {
         this.element = document.createElement('div');
         this.element.className = 'toolbar';  // colors and layout: style.css
 
+        this.element.appendChild(this.createActionButton(icons.clearBlack,   "New Blank Circuit", ()=> {
+            CirSim.theApp.undoManager?.pushUndo();
+            CirSim.theApp.menus.readSetupFile("blank.txt", null);
+        }));
         this.element.appendChild(this.createIconButton(icons.undo,   "Undo", new MyCommand("edit", "undo")));
         this.element.appendChild(this.createIconButton(icons.redo,   "Redo", new MyCommand("edit", "redo")));
         this.element.appendChild(this.createIconButton(icons.cut,    "Cut", new MyCommand("edit", "cut")));

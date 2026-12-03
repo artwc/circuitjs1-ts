@@ -732,7 +732,7 @@ export class TestManager {
         const dump = this.testDump();
         const d = new Date();
         const p = (n: number) => String(n).padStart(2, "0");
-        const fname = (ExportAsLocalFileDialog.lastFileName ?? `circuitjs-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-` +
+        const fname = (ExportAsLocalFileDialog.lastFileName ?? `artwc-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-` +
                        `${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.txt`);
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([dump], { type: "text/plain" }));

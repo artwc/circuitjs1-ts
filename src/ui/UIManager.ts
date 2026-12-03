@@ -44,6 +44,7 @@ import { parseIntStrict, parseFloatStrict } from "../util/NumberParse";
 import { CommandPaletteRegistry } from "./CommandPaletteRegistry";
 import { EditDialog } from "./dialogs/EditDialog";
 import { ComponentSearch } from "./ComponentSearch";
+import { icons } from "../assets/icons";
 
 // GWT KeyCodes equivalents
 const KEY_BACKSPACE = 8;
@@ -84,8 +85,7 @@ export class Scrollbar {
     private hoverButton = 0;
     private pressedButton = 0;
 
-    constructor(orientation: number, value: number, visible: number, min: number, max: number,
-                cmd?: () => void, elm?: any) {
+    constructor(orientation: number, value: number, visible: number, min: number, max: number, cmd?: () => void, elm?: any) {
         this.vpw = UIManager.VERTICALPANELWIDTH;
         this.min = min;
         this.max = max - 1;
@@ -311,29 +311,29 @@ export class Scrollbar {
         }
         g.lineJoin = 'miter';
 
+        // track
+        g.strokeStyle = color('--slider-track', '#d0d6de');
+        g.lineWidth = 5.0;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(hm + sh + bm, sh / 2);
+        g.lineTo(vpw - hm - sh - bm, sh / 2);
+        g.stroke();
+
+        const p = hm + sh + bm +
+            (vpw - 2 * (hm + sh + bm)) * (this.val - this.min) / (this.max - this.min);
+
+        // red (or highlight) filled portion
+        g.strokeStyle = (this.attachedElm?.needsHighlight())
+            ? (CircuitElm.selectColor?.getHexValue() ?? 'red') : color(this.enabled && CirSim.theApp.simIsRunning() ? '--slider-fill' : '--slider-disabled', '#e5534b');
+        g.beginPath();
+        g.moveTo(hm + sh + bm, sh / 2);
+        g.lineTo(p, sh / 2);
+        g.stroke();
+        g.lineCap = 'butt';
+
+        // handle
         if (this.enabled) {
-            // track
-            g.strokeStyle = color('--slider-track', '#d0d6de');
-            g.lineWidth = 5.0;
-            g.lineCap = 'round';
-            g.beginPath();
-            g.moveTo(hm + sh + bm, sh / 2);
-            g.lineTo(vpw - hm - sh - bm, sh / 2);
-            g.stroke();
-
-            const p = hm + sh + bm +
-                (vpw - 2 * (hm + sh + bm)) * (this.val - this.min) / (this.max - this.min);
-
-            // red (or highlight) filled portion
-            g.strokeStyle = (this.attachedElm?.needsHighlight())
-                ? (CircuitElm.selectColor?.getHexValue() ?? 'red') : color('--slider-fill', '#e5534b');
-            g.beginPath();
-            g.moveTo(hm + sh + bm, sh / 2);
-            g.lineTo(p, sh / 2);
-            g.stroke();
-            g.lineCap = 'butt';
-
-            // handle
             g.strokeStyle = color('--slider-thumb-border', '#57606a');
             g.lineWidth = 1.0;
             g.fillStyle = color('--slider-thumb', '#ffffff');
@@ -374,7 +374,7 @@ export class LoadFile {
         this.element.type = 'file';
         this.element.setAttribute('name', 'Import');
         this.element.id = 'LoadFileElement';
-        this.element.accept = '.txt,.circuitjs';
+        this.element.accept = '.txt,.artwc';
         this.element.className = 'offScreen';
         this.element.addEventListener('change', () => LoadFile.doLoad(app));
     }
@@ -638,7 +638,7 @@ export class UIManager {
         let euroRes = false;
         let usRes = false;
         let showOhm = false;
-        let running = true;
+        let running = this.app.simIsRunning();
         let hideSidebar = false;
         let noEditing = false;
         let mouseWheelEdit = false;
@@ -902,13 +902,15 @@ export class UIManager {
         this.verticalPanel.appendChild(this.buttonPanel);
 
         this.resetButton = document.createElement('button');
-        this.resetButton.textContent = Locale.LS("Reset");
+        this.resetButton.title = Locale.LS("Reset");
+        this.resetButton.innerHTML = icons.restore;
         this.resetButton.className = 'topButton';
         this.resetButton.addEventListener('click', () => this.resetAction());
         this.buttonPanel.appendChild(this.resetButton);
 
         this.runStopButton = document.createElement('button');
-        this.runStopButton.innerHTML = Locale.LS('<strong>RUN</strong>&nbsp;/&nbsp;Stop');
+        this.runStopButton.title = this.app.simRunning ? Locale.LS('STOP') : Locale.LS('RUN');
+        this.runStopButton.innerHTML = this.app.simRunning ? icons.pause : icons.play;
         this.runStopButton.className = 'topButton';
         this.runStopButton.addEventListener('click', () => this.setSimRunning(!this.simIsRunning()));
         this.buttonPanel.appendChild(this.runStopButton);
@@ -985,7 +987,7 @@ export class UIManager {
         this.verticalPanel.appendChild(this.titleLabel);
 
         this.iFrame = document.createElement('iframe');
-        this.iFrame.src = 'iframe.html';
+        this.iFrame.src = 'https://eda.artwc.com/iframe.html';
         this.iFrame.style.width = '100%';   // height: style.css (the rest of the sidebar)
         this.iFrame.scrolling = 'no';
         this.verticalPanel.appendChild(this.iFrame);
@@ -1154,16 +1156,21 @@ export class UIManager {
             if (this.app.stopMessage != null)
                 return;
             this.app.simRunning = true;
-            this.runStopButton.innerHTML = Locale.LS('<strong>RUN</strong>&nbsp;/&nbsp;Stop');
-            this.runStopButton.className = 'topButton';
+            this.runStopButton.title = Locale.LS('STOP');
+            this.runStopButton.innerHTML = icons.pause
+            this.runStopButton.className = 'topButton-red';
             this.app.timer.scheduleRepeating(this.app.FASTTIMER);
         } else {
             this.app.simRunning = false;
-            this.runStopButton.innerHTML = Locale.LS('Run&nbsp;/&nbsp;<strong>STOP</strong>');
-            this.runStopButton.className = 'topButton-red';
+            this.runStopButton.title = Locale.LS('RUN');
+            this.runStopButton.innerHTML = icons.play
+            this.runStopButton.className = 'topButton';
             this.app.timer.cancel();
             this.repaint();
         }
+        this.speedBar.draw();
+        this.currentBar.draw();
+        this.powerBar.draw();
     }
 
     simIsRunning(): boolean {
@@ -2506,6 +2513,7 @@ export class UIManager {
             delete root.dataset.theme;
         else
             root.dataset.theme = theme;
+        root.style.colorScheme = theme;
         this.menus.themeSystemCheckItem.setState(theme === "system");
         this.menus.themeLightCheckItem.setState(theme === "light");
         this.menus.themeDarkCheckItem.setState(theme === "dark");

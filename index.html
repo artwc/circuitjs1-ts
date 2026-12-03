@@ -2,14 +2,48 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Circuit Simulator</title>
+  <title>artwc — AI-Powered Circuit Simulator</title>
+  <meta name="keywords" content="artwc, AI Circuit, AI-powered circuit simulator, online circuit simulator, circuitjs1, circuit simulator, electronics, simulation, web-based, interactive, 电路仿真器, 在线电路模拟器, 电子电路, 交互式仿真, 电路设计, 电路分析, 电路模拟, 电路仿真, 电子设计自动化, EDA, 电路仿真软件, 在线电路仿真器, 电路仿真工具, 电路仿真平台, 电路仿真应用, 电路仿真器, 电路仿真器软件, 电路仿真器工具, 电路仿真器平台, 电路仿真器应用">
+  <meta name="description" content="artwc is an AI-powered circuit simulator, based on the open-source CircuitJS1 by Paul Falstad. Build, simulate and analyse circuits interactively in your browser.">
   <meta name="theme-color" content="#0B1220">
-  <link rel="stylesheet" href="font/fontello.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/font/fontello.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    let theme = localStorage.getItem('uiTheme') || 'system'
+    const dom = document.documentElement
+    if (theme === 'system') {
+      const light = window.matchMedia(`(prefers-color-scheme: light)`).matches
+      theme = light ? 'light' : 'dark'
+    }
+    dom.style.colorScheme = theme;
+    dom.dataset.theme = theme
+  </script>
 </head>
 <body>
+  <div class="index-loading">
+    <div class="loading-header">
+      <svg width="100">
+        <use href="/favicon.svg"></use>
+      </svg>
+    <h2>artwc — AI Circuit</h2>
+    </div>
+    <div class="loading-content">
+      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+        <g>
+          <path fill="currentColor" d="M7 3H17V7.2L12 12L7 7.2V3Z"><animate id="SVGFjnOndxt" fill="freeze" attributeName="opacity" begin="0;SVGn6mLadge.end" dur="2s" from="1" to="0" /></path>
+          <path fill="currentColor" d="M17 21H7V16.8L12 12L17 16.8V21Z"><animate fill="freeze" attributeName="opacity" begin="0;SVGn6mLadge.end" dur="2s" from="0" to="1" /></path>
+          <path fill="currentColor" d="M6 2V8H6.01L6 8.01L10 12L6 16L6.01 16.01H6V22H18V16.01H17.99L18 16L14 12L18 8.01L17.99 8H18V2H6ZM16 16.5V20H8V16.5L12 12.5L16 16.5ZM12 11.5L8 7.5V4H16V7.5L12 11.5Z" />
+          <animateTransform id="SVGn6mLadge" attributeName="transform" attributeType="XML" begin="SVGFjnOndxt.end" dur="0.5s" from="0 12 12" to="180 12 12" type="rotate" />
+        </g>
+      </svg>
+      <div>loading</div>
+    </div>
+    <a href="/about.html" target="_blank">About us</a>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
   <!-- Include the next line to allow support for dropbox import/export. You will need your own app key. -->
   <script type="text/javascript" src="https://www.dropbox.com/static/api/2/dropins.js" id="dropboxjs" data-app-key="ryx2mizr8ocu33y"></script>
   <script type="text/javascript" src="/js/canvas2svg.js"></script>
-  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

@@ -7,6 +7,7 @@
 
 :root {
     color-scheme: light;
+    --circuit-color: #006F46;
     --font-ui: "microsoft yahei", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-size-ui: 13px;
     --radius: 6px;
@@ -35,7 +36,7 @@
 
     /* the sidebar sliders are drawn on canvases (Scrollbar in UIManager.ts) and read these */
     --slider-track: #d0d6de;
-    --slider-fill: #e5534b;
+    --slider-fill: var(--circuit-color);
     --slider-thumb: #ffffff;
     --slider-thumb-border: #57606a;
     --slider-arrow: #57606a;
@@ -71,7 +72,6 @@
         --toast-bg: #e6e8eb;
         --toast-text: #1b1d21;
         --slider-track: #444a53;
-        --slider-fill: #e5534b;
         --slider-thumb: #e6e8eb;
         --slider-thumb-border: #1b1d21;
         --slider-arrow: #a2a9b3;
@@ -103,7 +103,6 @@
     --toast-bg: #e6e8eb;
     --toast-text: #1b1d21;
     --slider-track: #444a53;
-    --slider-fill: #e5534b;
     --slider-thumb: #e6e8eb;
     --slider-thumb-border: #1b1d21;
     --slider-arrow: #a2a9b3;
@@ -236,18 +235,19 @@ hr {
     margin-top: 5px;
     margin-bottom: 5px;
     margin-left: 5px;
-    padding: 5px 9px;
+    padding: 0;
+    line-height: 1;
 }
 
 .topButton-red {
     color: var(--danger-text);
-    background: var(--danger-bg);
-    border-color: var(--danger-bg);
+    background: var(--circuit-color);
+    border-color: var(--circuit-color);
 }
 
 .topButton-red:hover:not(:disabled) {
-    background: var(--danger-bg);
-    border-color: var(--danger-bg);
+    background: var(--circuit-color);
+    border-color: var(--circuit-color);
     filter: brightness(1.1);
 }
 
@@ -535,8 +535,9 @@ td.gwt-MenuItem.open > .menuDropdown {
 .sidebarButtons > .topButton, .sidebarButtons > .topButton-red {
     margin: 0;
     flex: 1 0 auto;
-    padding: 5px 6px;
+    padding: 3px;
     white-space: nowrap;
+    font-size: 18px;
 }
 
 .verticalPanel .topSpace {
@@ -1372,4 +1373,34 @@ html.sidebarCollapsed .sidebarResizer:not(.dragging) {
     font-size: 14px;
     color: var(--text);
     padding-right: 10px;
+}
+
+
+/* index loading */
+
+.index-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 50px;
+    width: 100%;
+    height: 80%;
+    box-sizing: border-box;
+}
+.index-loading .loading-header {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.index-loading .loading-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: var(--text);
 }

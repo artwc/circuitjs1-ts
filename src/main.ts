@@ -9,7 +9,6 @@ import { CirSim } from "./core/CirSim";
 import { SimulationManager } from "./core/SimulationManager";
 import { UIManager } from "./ui/UIManager";
 import { CircuitLoader } from "./io/CircuitLoader";
-import "./style.css";
 import { JSInterface } from "./io/JSInterface";
 import { HookRegistry } from "./core/HookRegistry";
 import { Locale } from "./util/Locale";

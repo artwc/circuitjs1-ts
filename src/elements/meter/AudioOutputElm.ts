@@ -201,7 +201,7 @@ export class AudioOutputElm extends CircuitElm {
             const pad = (x: number) => x.toString().padStart(2, "0");
             const fname = "audio-" + now.getFullYear() +
                 pad(now.getMonth() + 1) + pad(now.getDate()) + "-" +
-                pad(now.getHours()) + pad(now.getMinutes()) + ".circuitjs.wav";
+                pad(now.getHours()) + pad(now.getMinutes()) + ".artwc.wav";
             const a = document.createElement("a");
             a.textContent = Locale.LS("Download last played audio");
             a.href = url;

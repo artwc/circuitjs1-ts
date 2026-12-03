@@ -53,6 +53,12 @@ import inverterSvg from "./inverter.svg?raw";
 import opAmpTopSvg from "./op-amp-top.svg?raw";
 import opAmpBottomSvg from "./op-amp-bottom.svg?raw";
 import fullScreenSvg from "./full-screen.svg?raw";
+import clearBlackSvg from "./clear-blank.svg?raw";
+import playSvg from "./play.svg?raw";
+import pauseSvg from "./pause.svg?raw";
+import stopSvg from "./stop.svg?raw";
+import forwardSvg from "./forward.svg?raw";
+import restoreSvg from "./restore.svg?raw";
 
 export const icons = {
     undo: undoSvg,
@@ -97,4 +103,10 @@ export const icons = {
     opAmpTop: opAmpTopSvg,
     opAmpBottom: opAmpBottomSvg,
     fullScreen: fullScreenSvg,
+    clearBlack: clearBlackSvg,
+    play: playSvg,
+    pause: pauseSvg,
+    stop: stopSvg,
+    forward: forwardSvg,
+    restore: restoreSvg,
 } as const;

@@ -935,7 +935,6 @@ export class Menus {
     }
 
     readSetupFile(str: string, title: string | null): Promise<void> {
-        console.log(str);
         (this.app as any).resetEditingContext?.();
         // don't avoid caching here, it's unnecessary and makes offline PWA's not work
         const url = moduleBaseURL + 'circuits/' + str;

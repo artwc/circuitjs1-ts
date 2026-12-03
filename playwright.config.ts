@@ -11,7 +11,7 @@
 
 import { defineConfig } from "@playwright/test";
 
-const port = 5199;
+const port = 8206;
 
 export default defineConfig({
     testDir: "ui-tests",
@@ -19,7 +19,7 @@ export default defineConfig({
     reporter: [["list"], ["html", { open: "never", outputFolder: "ui-tests/report" }]],
     outputDir: "ui-tests/results",
     use: {
-        baseURL: `http://localhost:${port}/`,
+        baseURL: `http://127.0.0.1:${port}/`,
         viewport: { width: 1400, height: 900 },
         channel: "chrome",
         trace: "retain-on-failure",
@@ -36,7 +36,7 @@ export default defineConfig({
     },
     webServer: {
         command: `npx vite --port ${port} --strictPort --open false`,
-        url: `http://localhost:${port}/index.html`,
+        url: `http://127.0.0.1:${port}`,
         reuseExistingServer: true,
     },
 });

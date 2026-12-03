@@ -1,6 +1,6 @@
 {
   "name": "@artwc/circuit-simulator",
-  "version": "2.1.11",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -21,7 +21,7 @@
   ],
   "author": "artwc@qq.com",
   "license": "GPL-2.0-or-later",
-  "description": "Circuit Simulator: an interactive electronic circuit simulator for the browser, built on CircuitJS1 and re-hosted as an AI plugin.",
+  "description": "artwc is an AI-powered circuit simulator, based on the open-source CircuitJS1 by Paul Falstad, re-hosted inside an AI agent.",
   "devDependencies": {
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.2",

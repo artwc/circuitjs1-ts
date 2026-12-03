@@ -1,19 +1,19 @@
-# Circuit Simulator
+# artwc — AI-Powered Circuit Simulator
 
 <p align="center">
-  <img src="docs/brand/png/icon-128.png" alt="Circuit Simulator logo" width="128" height="128">
+  <img src="docs/brand/logo.png" alt="artwc logo" width="128" height="128">
   <br>
-  <a href="https://eda.artwc.com">Circuit Simulator for AI</a>
+  <a href="https://eda.artwc.com">artwc — AI-Powered Circuit Simulator</a>
 </p>
 
-Circuit Simulator is an AI plugin that runs inside an AI agent. It builds on CircuitJS1, the
-interactive electronic circuit simulator, and is a derivative work of it.
+artwc is an AI-powered circuit simulator, based on the open-source CircuitJS1 by Paul Falstad.
+It keeps the simulator and re-hosts it inside an AI agent.
 
 ## Built on CircuitJS1
 
 CircuitJS1 was originally written by Paul Falstad as a Java Applet, and adapted by Iain
 Sharp to run in the browser using GWT. The upstream project set out to build a polished
-desktop-grade tool; Circuit Simulator keeps the simulator and re-hosts it inside an AI
+desktop-grade tool; artwc keeps the simulator and re-hosts it inside an AI
 agent.
 
 * Upstream: [github.com/pfalstad/circuitjs1](https://github.com/pfalstad/circuitjs1)

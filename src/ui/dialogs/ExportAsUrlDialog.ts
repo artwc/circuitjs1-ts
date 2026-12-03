@@ -30,7 +30,7 @@ export class ExportAsUrlDialog extends Dialog {
 
         const start = window.location.href.split("?");
         if (CirSim.isElectron())
-            start[0] = "https://www.falstad.com/circuit/circuitjs.html";
+            start[0] = "https://eda.artwc.com/";
         const compressed = (window as any).LZString.compressToEncodedURIComponent(dump);
         const query = "?ctz=" + compressed;
         const url = start[0] + query;

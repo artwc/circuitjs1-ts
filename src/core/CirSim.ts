@@ -191,7 +191,7 @@ export class CirSim {
     static aboutBox: any = null;
     static commandPalette: any = null; // non-null while the command palette popup is open
 
-    static readonly baseTitle: string = "Circuit Simulator";
+    static readonly baseTitle: string = "artwc — AI-Powered Circuit Simulator";
     static readonly versionString: string = packageVersion;
 
     // maps integer dump type code → class name (built by register())
@@ -256,7 +256,7 @@ export class CirSim {
             this.startCircuitLink = qp.getValue("startCircuitLink");
             if (this.startCircuit != null || this.startCircuitLink != null)
                 urlCircuit = true;
-            running = qp.getBooleanValue("running", true);
+            running = qp.getBooleanValue("running", false);
             positiveColor = qp.getValue("positiveColor");
             negativeColor = qp.getValue("negativeColor");
             neutralColor  = qp.getValue("neutralColor");

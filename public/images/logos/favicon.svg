@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="76 76 360 360" role="img" aria-label="Circuit Simulator">
-  <title>Circuit Simulator</title>
-  <rect x="76" y="76" width="360" height="360" rx="50" fill="#0B1220"/>
-  <g transform="translate(-10.24 -10.24) scale(1.04)"><path d="M 356 142 L 156 142 L 156 370 L 356 370" fill="none" stroke="#F2F7FF" stroke-width="88" stroke-linecap="round" stroke-linejoin="round"/><circle cx="356" cy="142" r="30" fill="#3BE08F"/><circle cx="356" cy="142" r="30" fill="none" stroke="#0B1220" stroke-width="8"/><circle cx="356" cy="370" r="30" fill="#FF6B6B"/><circle cx="356" cy="370" r="30" fill="none" stroke="#0B1220" stroke-width="8"/><path d="M 252 192 L 356 256 L 252 320 Z" fill="#FFC24B" stroke="#FFC24B" stroke-width="18" stroke-linejoin="round"/></g>
-</svg>

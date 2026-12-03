@@ -1954,7 +1954,7 @@ export class SpiceExporter {
     constructor(private elms: CircuitElm[], opts: SpiceOptions = {}) {
         this.timeStep = opts.timeStep ?? 5e-6;
         this.stopTime = opts.stopTime ?? this.timeStep * 1000;
-        this.title = opts.title ?? "CircuitJS circuit";
+        this.title = opts.title ?? "artwc";
         this.scopes = opts.scopes ?? [];
     }
 
@@ -2112,7 +2112,7 @@ export class SpiceExporter {
             return [];
         const lines = ["* the outputs and scope traces"];
         if (negated && ok.some(v => v.startsWith("I(")))
-            lines.push("* SPICE's source currents are into the + terminal, the opposite of CircuitJS's");
+            lines.push("* SPICE's source currents are into the + terminal, the opposite of artwc's");
         for (let j = 0; j < ok.length; j += 8)
             lines.push((j === 0 ? ".print tran " : "+ ") + ok.slice(j, j + 8).join(" "));
         return lines;
@@ -2146,7 +2146,7 @@ export class SpiceExporter {
                                        "* trapezoidal method, a coil's kick into an open contact rings",
                                        ".options method=gear"] : []),
                       ...watched,
-                      ...(uic ? ["* uic starts from the parts' initial conditions, as CircuitJS does.  if SPICE",
+                      ...(uic ? ["* uic starts from the parts' initial conditions, as artwc does.  if SPICE",
                                  "* can't start the simulation, remove it to start from the operating point",
                                  tran + " uic"] : [tran]),
                       ".end", ""].join("\n");
